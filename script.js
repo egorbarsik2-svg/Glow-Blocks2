@@ -15,7 +15,6 @@
   const CUSTOM_SKIN_PRICE = 3000;
   const CUSTOM_SKIN_SIZE = 256;
   const ADMIN_COIN_GRANT = 100000000;
-  const ADMIN_MAX_SCORE = 100000000;
   const COIN_REPORT_LIMIT = 1000000000;
   const CLICKER_GOAL = 100000;
   const CLICKER_SAVE_STEP = 25;
@@ -33,8 +32,15 @@
   const JULY_EVENT_ID = "july_2026";
   const JULY_EVENT_START = new Date(2026, 6, 1, 0, 0, 0);
   const JULY_EVENT_END = new Date(2026, 7, 1, 0, 0, 0);
+  const WINTER_EVENT_ID = "winter_2026";
+  const WINTER_EVENT_START = new Date(2026, 10, 30, 0, 0, 0);
+  const WINTER_EVENT_END = new Date(2027, 0, 1, 0, 0, 0);
+  const WINTER_CALENDAR_START = WINTER_EVENT_START;
+  const WINTER_CALENDAR_END = WINTER_EVENT_END;
+  const WINTER_CALENDAR_REWARD_PER_DAY = 10;
+  const WINTER_CALENDAR_REWARD_MAX = 500;
   const TOPS_RELEASE_AT = new Date(2026, 6, 5, 0, 0, 0);
-  const NEXT_UPDATE_AT = TOPS_RELEASE_AT;
+  const UPDATE_RELEASE_AT = WINTER_EVENT_START;
   const JULY_EVENT_GOALS = [
     { score: 1000, reward: 100 },
     { score: 3000, reward: 250 },
@@ -42,6 +48,13 @@
     { score: 10000, reward: 1000 }
   ];
   const JULY_EVENT_MAX_GOAL = JULY_EVENT_GOALS[JULY_EVENT_GOALS.length - 1].score;
+  const WINTER_EVENT_GOALS = [
+    { score: 1000, reward: 50 },
+    { score: 5000, reward: 200 },
+    { score: 10000, reward: 500 },
+    { score: 25000, reward: 1900 }
+  ];
+  const WINTER_EVENT_MAX_GOAL = WINTER_EVENT_GOALS[WINTER_EVENT_GOALS.length - 1].score;
   const COLORS = [
     "#2dd4bf",
     "#5ee789",
@@ -147,7 +160,10 @@
     { id: "crystal", price: 1500, preview: "#a78bfa" },
     { id: "magma", price: 2000, preview: "#fb923c" },
     { id: "galaxy", price: 3000, preview: "#6366f1" },
-    { id: "custom", price: CUSTOM_SKIN_PRICE, preview: "#ffd166" }
+    { id: "custom", price: CUSTOM_SKIN_PRICE, preview: "#ffd166" },
+    { id: "winterSnow", price: 1000, preview: "#dff8ff" },
+    { id: "winterCandy", price: 2000, preview: "#ef4444" },
+    { id: "winterAurora", price: 5000, preview: "#3dd6a0" }
   ];
 
   const I18N = {
@@ -195,16 +211,16 @@
       "gameOver.eyebrow": "Конец игры",
       "gameOver.lines": "Линии",
       "updates.eyebrow": "Обновления",
-      "updates.title": "Следующее обновление",
+      "updates.title": "Последнее обновление",
       "updates.close": "Закрыть обновления",
       "updates.statusSoon": "Следующее обновление скоро",
       "updates.statusReleased": "Обновление уже вышло",
       "updates.timerSoon": "Осталось {time}",
-      "updates.timerReleased": "Вышло 5 июля 2026",
+      "updates.timerReleased": "Вышло 30 ноября 2026",
       "updates.dateLabel": "Дата",
-      "updates.dateValue": "5 июля 2026",
-      "updates.noteLabel": "Что будет",
-      "updates.note": "Добавление новых функций: топы игроков, награды в режиме на 100 000 кликов и напоминание, что событие июля скоро закончится.",
+      "updates.dateValue": "30 ноября 2026",
+      "updates.noteLabel": "Что добавлено",
+      "updates.note": "Зимнее событие, снег и новогоднее оформление; три праздничных скина за 1 000, 2 000 и 5 000 монет; календарь ежедневных наград с растущей серией до 1 января. После получения награды календарь закрывается автоматически.",
       "leaderboard.eyebrow": "Топы",
       "leaderboard.title": "Лучшие счета",
       "leaderboard.close": "Закрыть топы",
@@ -441,16 +457,16 @@
       "gameOver.eyebrow": "Game Over",
       "gameOver.lines": "Lines",
       "updates.eyebrow": "Updates",
-      "updates.title": "Next update",
+      "updates.title": "Latest update",
       "updates.close": "Close updates",
       "updates.statusSoon": "Next update is coming",
       "updates.statusReleased": "Update is live",
       "updates.timerSoon": "{time} left",
-      "updates.timerReleased": "Released on July 5, 2026",
+      "updates.timerReleased": "Released on November 30, 2026",
       "updates.dateLabel": "Date",
-      "updates.dateValue": "July 5, 2026",
-      "updates.noteLabel": "What is coming",
-      "updates.note": "New features: player top scores, 100,000-click mode rewards, and a reminder that the July Event is ending soon.",
+      "updates.dateValue": "November 30, 2026",
+      "updates.noteLabel": "Added in this update",
+      "updates.note": "Winter event, snow, and holiday decorations; three festive skins for 1,000, 2,000, and 5,000 coins; a daily reward calendar with a growing streak through January 1. The calendar closes automatically after claiming a reward.",
       "leaderboard.eyebrow": "Top scores",
       "leaderboard.title": "Best scores",
       "leaderboard.close": "Close top scores",
@@ -652,16 +668,16 @@
       "gameOver.eyebrow": "Fin del juego",
       "gameOver.lines": "Líneas",
       "updates.eyebrow": "Actualizaciones",
-      "updates.title": "Próxima actualización",
+      "updates.title": "Última actualización",
       "updates.close": "Cerrar actualizaciones",
       "updates.statusSoon": "La próxima actualización llega pronto",
       "updates.statusReleased": "La actualización ya está disponible",
       "updates.timerSoon": "Faltan {time}",
-      "updates.timerReleased": "Disponible el 5 de julio de 2026",
+      "updates.timerReleased": "Publicada el 30 de noviembre de 2026",
       "updates.dateLabel": "Fecha",
-      "updates.dateValue": "5 de julio de 2026",
-      "updates.noteLabel": "Qué llega",
-      "updates.note": "Nuevas funciones: tops de jugadores, recompensas del modo de 100 000 clics y aviso de que el evento de julio terminara pronto.",
+      "updates.dateValue": "30 de noviembre de 2026",
+      "updates.noteLabel": "Novedades incluidas",
+      "updates.note": "Evento de invierno, nieve y decoración navideña; tres aspectos festivos por 1 000, 2 000 y 5 000 monedas; calendario de recompensas diarias con racha creciente hasta el 1 de enero. El calendario se cierra automáticamente al recoger la recompensa.",
       "leaderboard.eyebrow": "Tops",
       "leaderboard.title": "Mejores puntuaciones",
       "leaderboard.close": "Cerrar tops",
@@ -863,16 +879,16 @@
       "gameOver.eyebrow": "Fin de partie",
       "gameOver.lines": "Lignes",
       "updates.eyebrow": "Mises à jour",
-      "updates.title": "Prochaine mise à jour",
+      "updates.title": "Dernière mise à jour",
       "updates.close": "Fermer les mises à jour",
       "updates.statusSoon": "La prochaine mise à jour arrive bientôt",
       "updates.statusReleased": "La mise à jour est disponible",
       "updates.timerSoon": "Reste {time}",
-      "updates.timerReleased": "Disponible le 5 juillet 2026",
+      "updates.timerReleased": "Disponible le 30 novembre 2026",
       "updates.dateLabel": "Date",
-      "updates.dateValue": "5 juillet 2026",
-      "updates.noteLabel": "À venir",
-      "updates.note": "Nouvelles fonctions : meilleurs scores, recompenses du mode 100 000 clics, et rappel que l'evenement de juillet se termine bientot.",
+      "updates.dateValue": "30 novembre 2026",
+      "updates.noteLabel": "Nouveautés incluses",
+      "updates.note": "Événement d’hiver, neige et décorations de fête ; trois apparences festives à 1 000, 2 000 et 5 000 pièces ; calendrier de récompenses quotidiennes avec une série croissante jusqu’au 1er janvier. Le calendrier se ferme automatiquement après la récupération de la récompense.",
       "leaderboard.eyebrow": "Tops",
       "leaderboard.title": "Meilleurs scores",
       "leaderboard.close": "Fermer les tops",
@@ -1074,16 +1090,16 @@
       "gameOver.eyebrow": "Fim de jogo",
       "gameOver.lines": "Linhas",
       "updates.eyebrow": "Atualizações",
-      "updates.title": "Próxima atualização",
+      "updates.title": "Última atualização",
       "updates.close": "Fechar atualizações",
       "updates.statusSoon": "A próxima atualização chega em breve",
       "updates.statusReleased": "A atualização já está disponível",
       "updates.timerSoon": "Faltam {time}",
-      "updates.timerReleased": "Disponível em 5 de julho de 2026",
+      "updates.timerReleased": "Lançada em 30 de novembro de 2026",
       "updates.dateLabel": "Data",
-      "updates.dateValue": "5 de julho de 2026",
-      "updates.noteLabel": "O que vem",
-      "updates.note": "Novas funcoes: tops de jogadores, recompensas do modo de 100 000 cliques, e aviso de que o evento de julho termina em breve.",
+      "updates.dateValue": "30 de novembro de 2026",
+      "updates.noteLabel": "Novidades incluídas",
+      "updates.note": "Evento de inverno, neve e decoração festiva; três visuais comemorativos por 1.000, 2.000 e 5.000 moedas; calendário de recompensas diárias com sequência crescente até 1º de janeiro. O calendário fecha automaticamente após resgatar a recompensa.",
       "leaderboard.eyebrow": "Tops",
       "leaderboard.title": "Melhores pontuações",
       "leaderboard.close": "Fechar tops",
@@ -1285,16 +1301,16 @@
       "gameOver.eyebrow": "Spiel vorbei",
       "gameOver.lines": "Linien",
       "updates.eyebrow": "Updates",
-      "updates.title": "Nächstes Update",
+      "updates.title": "Letztes Update",
       "updates.close": "Updates schließen",
       "updates.statusSoon": "Das nächste Update kommt bald",
       "updates.statusReleased": "Das Update ist verfügbar",
       "updates.timerSoon": "Noch {time}",
-      "updates.timerReleased": "Verfügbar am 5. Juli 2026",
+      "updates.timerReleased": "Veröffentlicht am 30. November 2026",
       "updates.dateLabel": "Datum",
-      "updates.dateValue": "5. Juli 2026",
-      "updates.noteLabel": "Was kommt",
-      "updates.note": "Neue Funktionen: Topliste, Belohnungen im 100.000-Klickmodus und Hinweis, dass das Juli-Event bald endet.",
+      "updates.dateValue": "30. November 2026",
+      "updates.noteLabel": "Enthaltene Neuerungen",
+      "updates.note": "Winter-Event, Schnee und festliche Dekoration; drei Festtags-Skins für 1.000, 2.000 und 5.000 Münzen; täglicher Belohnungskalender mit wachsender Serie bis zum 1. Januar. Nach dem Abholen der Belohnung schließt sich der Kalender automatisch.",
       "leaderboard.eyebrow": "Topliste",
       "leaderboard.title": "Beste Punkte",
       "leaderboard.close": "Topliste schliessen",
@@ -1496,16 +1512,16 @@
       "gameOver.eyebrow": "Fine partita",
       "gameOver.lines": "Linee",
       "updates.eyebrow": "Aggiornamenti",
-      "updates.title": "Prossimo aggiornamento",
+      "updates.title": "Ultimo aggiornamento",
       "updates.close": "Chiudi aggiornamenti",
       "updates.statusSoon": "Il prossimo aggiornamento arriva presto",
       "updates.statusReleased": "Aggiornamento disponibile",
       "updates.timerSoon": "Mancano {time}",
-      "updates.timerReleased": "Disponibile il 5 luglio 2026",
+      "updates.timerReleased": "Rilasciato il 30 novembre 2026",
       "updates.dateLabel": "Data",
-      "updates.dateValue": "5 luglio 2026",
-      "updates.noteLabel": "In arrivo",
-      "updates.note": "Nuove funzioni: top giocatori, ricompense della modalita 100 000 clic e avviso che l'evento di luglio finira presto.",
+      "updates.dateValue": "30 novembre 2026",
+      "updates.noteLabel": "Novità incluse",
+      "updates.note": "Evento invernale, neve e decorazioni festive; tre skin natalizie da 1.000, 2.000 e 5.000 monete; calendario delle ricompense giornaliere con serie crescente fino al 1° gennaio. Il calendario si chiude automaticamente dopo aver riscosso la ricompensa.",
       "leaderboard.eyebrow": "Top",
       "leaderboard.title": "Migliori punteggi",
       "leaderboard.close": "Chiudi top",
@@ -1707,16 +1723,16 @@
       "gameOver.eyebrow": "Кінець гри",
       "gameOver.lines": "Лінії",
       "updates.eyebrow": "Оновлення",
-      "updates.title": "Наступне оновлення",
+      "updates.title": "Останнє оновлення",
       "updates.close": "Закрити оновлення",
       "updates.statusSoon": "Наступне оновлення вже скоро",
       "updates.statusReleased": "Оновлення вже вийшло",
       "updates.timerSoon": "Залишилось {time}",
-      "updates.timerReleased": "Вийшло 5 липня 2026",
+      "updates.timerReleased": "Вийшло 30 листопада 2026",
       "updates.dateLabel": "Дата",
-      "updates.dateValue": "5 липня 2026",
-      "updates.noteLabel": "Що буде",
-      "updates.note": "Додавання нових функцій: топи гравців, нагороди режиму на 100 000 кліків і нагадування, що подія липня скоро завершиться.",
+      "updates.dateValue": "30 листопада 2026",
+      "updates.noteLabel": "Що додано",
+      "updates.note": "Зимова подія, сніг і новорічне оформлення; три святкові скіни за 1 000, 2 000 і 5 000 монет; календар щоденних нагород зі зростаючою серією до 1 січня. Після отримання нагороди календар закривається автоматично.",
       "leaderboard.eyebrow": "Топи",
       "leaderboard.title": "Найкращі рахунки",
       "leaderboard.close": "Закрити топи",
@@ -1876,6 +1892,191 @@
       "achievement.games_10.detail": "Зіграйте 10 ігор"
     }
   };
+
+  const WINTER_TRANSLATIONS = {
+    ru: {
+      "menu.event": "Новогодний квест", "menu.eventReady": "Новый год: награда готова",
+      "shop.title": "Материалы и новогодние скины", "event.eyebrow": "Зимнее событие",
+      "event.title": "Новогодний квест", "event.goalTitle": "Новогодние цели",
+      "event.goalText": "Набирай очки, выполняй цели и забирай праздничные монеты!",
+      "event.statusSoon": "Событие скоро начнется", "event.statusActive": "Новогоднее событие идет",
+      "event.statusEnded": "Событие завершено", "event.timerStarts": "До начала: {time}",
+      "event.timerEnds": "До конца: {time}", "event.timerEnded": "Событие завершилось 1 января",
+      "event.claimAll": "Забрать доступные награды", "event.noRewards": "Нет доступных наград",
+      "event.claim": "Забрать", "event.claimed": "Получено", "event.locked": "Нужно {score} очков",
+      "event.reward": "+{amount} монет", "event.goalReached": "Цель {score} очков достигнута!",
+      "event.rewardToast": "+{amount} новогодних монет", "toast.event": "Новогодний квест",
+      "material.winterSnow.name": "Снежинка", "material.winterSnow.detail": "Ледяной блок с узором снежинки",
+      "material.winterCandy.name": "Карамельная трость", "material.winterCandy.detail": "Красно-белые полосы праздника",
+      "material.winterAurora.name": "Северное сияние", "material.winterAurora.detail": "Переливы зимнего неба",
+      "winterCalendar.eyebrow": "Новогодний календарь", "winterCalendar.title": "Календарь наград",
+      "winterCalendar.subtitle": "Заходи каждый день подряд — награда будет расти.",
+      "winterCalendar.streak": "Дней подряд", "winterCalendar.todayReward": "Награда сегодня",
+      "winterCalendar.claim": "Забрать {amount} монет", "winterCalendar.claimed": "Получено сегодня",
+      "winterCalendar.close": "Закрыть без награды",
+      "winterCalendar.dayVisited": "Вход в игру: {date}", "winterCalendar.dayClaimed": "Награда получена: {date}"
+    },
+    en: {
+      "menu.event": "New Year Quest", "menu.eventReady": "New Year: reward ready",
+      "shop.title": "Materials & holiday skins", "event.eyebrow": "Winter event",
+      "event.title": "New Year Quest", "event.goalTitle": "Holiday goals",
+      "event.goalText": "Score points, complete goals, and collect festive coins!",
+      "event.statusSoon": "Event starts soon", "event.statusActive": "Winter event is live",
+      "event.statusEnded": "Event ended", "event.timerStarts": "Starts in {time}",
+      "event.timerEnds": "Ends in {time}", "event.timerEnded": "Ended on January 1",
+      "event.claimAll": "Claim available rewards", "event.noRewards": "No rewards available",
+      "event.claim": "Claim", "event.claimed": "Claimed", "event.locked": "Need {score} points",
+      "event.reward": "+{amount} coins", "event.goalReached": "The {score}-point goal is reached!",
+      "event.rewardToast": "+{amount} holiday coins", "toast.event": "New Year Quest",
+      "material.winterSnow.name": "Snowflake", "material.winterSnow.detail": "Icy blocks with snowflake patterns",
+      "material.winterCandy.name": "Candy Cane", "material.winterCandy.detail": "Festive red and white stripes",
+      "material.winterAurora.name": "Northern Lights", "material.winterAurora.detail": "Shimmering winter skies",
+      "winterCalendar.eyebrow": "Holiday calendar", "winterCalendar.title": "Daily reward calendar",
+      "winterCalendar.subtitle": "Visit every day in a row to increase your reward.",
+      "winterCalendar.streak": "Days in a row", "winterCalendar.todayReward": "Today's reward",
+      "winterCalendar.claim": "Claim {amount} coins", "winterCalendar.claimed": "Claimed today",
+      "winterCalendar.close": "Close without claiming",
+      "winterCalendar.dayVisited": "Game visit: {date}", "winterCalendar.dayClaimed": "Reward claimed: {date}"
+    },
+    es: {
+      "menu.event": "Misión de Año Nuevo", "menu.eventReady": "Año Nuevo: premio listo",
+      "shop.title": "Materiales y aspectos festivos", "event.eyebrow": "Evento de invierno",
+      "event.title": "Misión de Año Nuevo", "event.goalTitle": "Objetivos festivos",
+      "event.goalText": "Consigue puntos, completa objetivos y gana monedas festivas.",
+      "event.statusSoon": "El evento empieza pronto", "event.statusActive": "Evento de invierno activo",
+      "event.statusEnded": "Evento terminado", "event.timerStarts": "Empieza en {time}",
+      "event.timerEnds": "Termina en {time}", "event.timerEnded": "Terminó el 1 de enero",
+      "event.claimAll": "Reclamar premios disponibles", "event.noRewards": "No hay premios disponibles",
+      "event.claim": "Reclamar", "event.claimed": "Recibido", "event.locked": "Necesitas {score} puntos",
+      "event.reward": "+{amount} monedas", "event.goalReached": "¡Objetivo de {score} puntos alcanzado!",
+      "event.rewardToast": "+{amount} monedas festivas", "toast.event": "Misión de Año Nuevo",
+      "material.winterSnow.name": "Copo de nieve", "material.winterSnow.detail": "Bloques helados con copos de nieve",
+      "material.winterCandy.name": "Bastón de caramelo", "material.winterCandy.detail": "Rayas festivas rojas y blancas",
+      "material.winterAurora.name": "Aurora boreal", "material.winterAurora.detail": "Brillos del cielo invernal",
+      "winterCalendar.eyebrow": "Calendario festivo", "winterCalendar.title": "Calendario de premios",
+      "winterCalendar.subtitle": "Entra cada día seguido para aumentar tu recompensa.",
+      "winterCalendar.streak": "Días seguidos", "winterCalendar.todayReward": "Premio de hoy",
+      "winterCalendar.claim": "Reclamar {amount} monedas", "winterCalendar.claimed": "Recibido hoy",
+      "winterCalendar.close": "Cerrar sin reclamar",
+      "winterCalendar.dayVisited": "Entrada al juego: {date}", "winterCalendar.dayClaimed": "Premio recibido: {date}"
+    },
+    fr: {
+      "menu.event": "Quête du Nouvel An", "menu.eventReady": "Nouvel An : récompense prête",
+      "shop.title": "Matériaux et skins festifs", "event.eyebrow": "Événement d'hiver",
+      "event.title": "Quête du Nouvel An", "event.goalTitle": "Défis festifs",
+      "event.goalText": "Marquez des points, terminez les défis et gagnez des pièces festives !",
+      "event.statusSoon": "L'événement commence bientôt", "event.statusActive": "Événement d'hiver en cours",
+      "event.statusEnded": "Événement terminé", "event.timerStarts": "Début dans {time}",
+      "event.timerEnds": "Fin dans {time}", "event.timerEnded": "Terminé le 1er janvier",
+      "event.claimAll": "Récupérer les récompenses", "event.noRewards": "Aucune récompense disponible",
+      "event.claim": "Récupérer", "event.claimed": "Reçu", "event.locked": "Il faut {score} points",
+      "event.reward": "+{amount} pièces", "event.goalReached": "Objectif de {score} points atteint !",
+      "event.rewardToast": "+{amount} pièces festives", "toast.event": "Quête du Nouvel An",
+      "material.winterSnow.name": "Flocon", "material.winterSnow.detail": "Blocs glacés décorés de flocons",
+      "material.winterCandy.name": "Sucre d'orge", "material.winterCandy.detail": "Rayures festives rouges et blanches",
+      "material.winterAurora.name": "Aurore boréale", "material.winterAurora.detail": "Reflets du ciel d'hiver",
+      "winterCalendar.eyebrow": "Calendrier festif", "winterCalendar.title": "Calendrier des récompenses",
+      "winterCalendar.subtitle": "Revenez chaque jour pour augmenter votre récompense.",
+      "winterCalendar.streak": "Jours d'affilée", "winterCalendar.todayReward": "Récompense du jour",
+      "winterCalendar.claim": "Récupérer {amount} pièces", "winterCalendar.claimed": "Récupérée aujourd'hui",
+      "winterCalendar.close": "Fermer sans récupérer",
+      "winterCalendar.dayVisited": "Connexion au jeu : {date}", "winterCalendar.dayClaimed": "Récompense reçue : {date}"
+    },
+    pt: {
+      "menu.event": "Missão de Ano Novo", "menu.eventReady": "Ano Novo: prêmio disponível",
+      "shop.title": "Materiais e visuais festivos", "event.eyebrow": "Evento de inverno",
+      "event.title": "Missão de Ano Novo", "event.goalTitle": "Metas festivas",
+      "event.goalText": "Faça pontos, complete metas e ganhe moedas festivas!",
+      "event.statusSoon": "O evento começa em breve", "event.statusActive": "Evento de inverno ativo",
+      "event.statusEnded": "Evento encerrado", "event.timerStarts": "Começa em {time}",
+      "event.timerEnds": "Termina em {time}", "event.timerEnded": "Terminou em 1º de janeiro",
+      "event.claimAll": "Resgatar recompensas disponíveis", "event.noRewards": "Nenhuma recompensa disponível",
+      "event.claim": "Resgatar", "event.claimed": "Recebido", "event.locked": "Precisa de {score} pontos",
+      "event.reward": "+{amount} moedas", "event.goalReached": "Meta de {score} pontos alcançada!",
+      "event.rewardToast": "+{amount} moedas festivas", "toast.event": "Missão de Ano Novo",
+      "material.winterSnow.name": "Floco de neve", "material.winterSnow.detail": "Blocos de gelo com flocos de neve",
+      "material.winterCandy.name": "Bengala doce", "material.winterCandy.detail": "Listras festivas vermelhas e brancas",
+      "material.winterAurora.name": "Aurora boreal", "material.winterAurora.detail": "Brilho do céu de inverno",
+      "winterCalendar.eyebrow": "Calendário festivo", "winterCalendar.title": "Calendário de recompensas",
+      "winterCalendar.subtitle": "Entre todos os dias seguidos para aumentar sua recompensa.",
+      "winterCalendar.streak": "Dias seguidos", "winterCalendar.todayReward": "Recompensa de hoje",
+      "winterCalendar.claim": "Resgatar {amount} moedas", "winterCalendar.claimed": "Resgatado hoje",
+      "winterCalendar.close": "Fechar sem resgatar",
+      "winterCalendar.dayVisited": "Entrada no jogo: {date}", "winterCalendar.dayClaimed": "Recompensa recebida: {date}"
+    },
+    de: {
+      "menu.event": "Neujahrsquest", "menu.eventReady": "Neujahr: Belohnung bereit",
+      "shop.title": "Materialien und Festtags-Skins", "event.eyebrow": "Winter-Event",
+      "event.title": "Neujahrsquest", "event.goalTitle": "Festliche Ziele",
+      "event.goalText": "Sammle Punkte, erfülle Ziele und hole festliche Münzen!",
+      "event.statusSoon": "Das Event beginnt bald", "event.statusActive": "Winter-Event läuft",
+      "event.statusEnded": "Event beendet", "event.timerStarts": "Start in {time}",
+      "event.timerEnds": "Endet in {time}", "event.timerEnded": "Am 1. Januar beendet",
+      "event.claimAll": "Verfügbare Belohnungen abholen", "event.noRewards": "Keine Belohnungen verfügbar",
+      "event.claim": "Abholen", "event.claimed": "Erhalten", "event.locked": "Noch {score} Punkte nötig",
+      "event.reward": "+{amount} Münzen", "event.goalReached": "Das {score}-Punkte-Ziel ist erreicht!",
+      "event.rewardToast": "+{amount} Festtagsmünzen", "toast.event": "Neujahrsquest",
+      "material.winterSnow.name": "Schneeflocke", "material.winterSnow.detail": "Eisblöcke mit Schneeflockenmuster",
+      "material.winterCandy.name": "Zuckerstange", "material.winterCandy.detail": "Festliche rot-weiße Streifen",
+      "material.winterAurora.name": "Polarlicht", "material.winterAurora.detail": "Schimmernder Winterhimmel",
+      "winterCalendar.eyebrow": "Festtagskalender", "winterCalendar.title": "Belohnungskalender",
+      "winterCalendar.subtitle": "Komm jeden Tag zurück, um deine Belohnung zu steigern.",
+      "winterCalendar.streak": "Tage in Folge", "winterCalendar.todayReward": "Heutige Belohnung",
+      "winterCalendar.claim": "{amount} Münzen abholen", "winterCalendar.claimed": "Heute erhalten",
+      "winterCalendar.close": "Ohne Belohnung schließen",
+      "winterCalendar.dayVisited": "Spielbesuch: {date}", "winterCalendar.dayClaimed": "Belohnung erhalten: {date}"
+    },
+    it: {
+      "menu.event": "Missione di Capodanno", "menu.eventReady": "Capodanno: premio pronto",
+      "shop.title": "Materiali e skin festive", "event.eyebrow": "Evento invernale",
+      "event.title": "Missione di Capodanno", "event.goalTitle": "Obiettivi festivi",
+      "event.goalText": "Ottieni punti, completa gli obiettivi e raccogli monete festive!",
+      "event.statusSoon": "L'evento inizia presto", "event.statusActive": "Evento invernale attivo",
+      "event.statusEnded": "Evento terminato", "event.timerStarts": "Inizia tra {time}",
+      "event.timerEnds": "Termina tra {time}", "event.timerEnded": "Terminato il 1 gennaio",
+      "event.claimAll": "Riscatta i premi disponibili", "event.noRewards": "Nessun premio disponibile",
+      "event.claim": "Riscatta", "event.claimed": "Riscattato", "event.locked": "Servono {score} punti",
+      "event.reward": "+{amount} monete", "event.goalReached": "Obiettivo da {score} punti raggiunto!",
+      "event.rewardToast": "+{amount} monete festive", "toast.event": "Missione di Capodanno",
+      "material.winterSnow.name": "Fiocco di neve", "material.winterSnow.detail": "Blocchi ghiacciati decorati con fiocchi",
+      "material.winterCandy.name": "Bastoncino", "material.winterCandy.detail": "Strisce festive rosse e bianche",
+      "material.winterAurora.name": "Aurora boreale", "material.winterAurora.detail": "Riflessi del cielo invernale",
+      "winterCalendar.eyebrow": "Calendario festivo", "winterCalendar.title": "Calendario delle ricompense",
+      "winterCalendar.subtitle": "Accedi ogni giorno consecutivo per aumentare la ricompensa.",
+      "winterCalendar.streak": "Giorni consecutivi", "winterCalendar.todayReward": "Premio di oggi",
+      "winterCalendar.claim": "Riscuoti {amount} monete", "winterCalendar.claimed": "Riscosso oggi",
+      "winterCalendar.close": "Chiudi senza riscuotere",
+      "winterCalendar.dayVisited": "Accesso al gioco: {date}", "winterCalendar.dayClaimed": "Premio riscosso: {date}"
+    },
+    uk: {
+      "menu.event": "Новорічний квест", "menu.eventReady": "Новий рік: нагорода готова",
+      "shop.title": "Матеріали та святкові скіни", "event.eyebrow": "Зимова подія",
+      "event.title": "Новорічний квест", "event.goalTitle": "Святкові цілі",
+      "event.goalText": "Набирай очки, виконуй цілі та забирай святкові монети!",
+      "event.statusSoon": "Подія скоро почнеться", "event.statusActive": "Зимова подія триває",
+      "event.statusEnded": "Подію завершено", "event.timerStarts": "До початку: {time}",
+      "event.timerEnds": "До завершення: {time}", "event.timerEnded": "Завершилася 1 січня",
+      "event.claimAll": "Забрати доступні нагороди", "event.noRewards": "Немає доступних нагород",
+      "event.claim": "Забрати", "event.claimed": "Отримано", "event.locked": "Потрібно {score} очок",
+      "event.reward": "+{amount} монет", "event.goalReached": "Ціль на {score} очок досягнуто!",
+      "event.rewardToast": "+{amount} святкових монет", "toast.event": "Новорічний квест",
+      "material.winterSnow.name": "Сніжинка", "material.winterSnow.detail": "Крижаний блок із візерунком сніжинки",
+      "material.winterCandy.name": "Цукеркова тростина", "material.winterCandy.detail": "Святкові червоно-білі смуги",
+      "material.winterAurora.name": "Північне сяйво", "material.winterAurora.detail": "Переливи зимового неба",
+      "winterCalendar.eyebrow": "Новорічний календар", "winterCalendar.title": "Календар нагород",
+      "winterCalendar.subtitle": "Заходь щодня поспіль, щоб збільшити нагороду.",
+      "winterCalendar.streak": "Днів поспіль", "winterCalendar.todayReward": "Сьогоднішня нагорода",
+      "winterCalendar.claim": "Забрати {amount} монет", "winterCalendar.claimed": "Сьогодні отримано",
+      "winterCalendar.close": "Закрити без нагороди",
+      "winterCalendar.dayVisited": "Вхід у гру: {date}", "winterCalendar.dayClaimed": "Нагороду отримано: {date}"
+    }
+  };
+
+  Object.entries(WINTER_TRANSLATIONS).forEach(([language, messages]) => {
+    if (I18N[language]) {
+      Object.assign(I18N[language], messages);
+    }
+  });
 
   const CUSTOM_BLOCK_TRANSLATIONS = {
     ru: {
@@ -2070,6 +2271,7 @@
       "leaderboard.onlineLoading": "Загружаем онлайн-топ...",
       "leaderboard.onlineReady": "Онлайн-топ включен. Рекорды видны на разных устройствах.",
       "leaderboard.onlineError": "Онлайн-топ недоступен. Показан локальный топ.",
+      "leaderboard.onlineWriteError": "Онлайн-топ загружен, но запись не отправилась. Проверь правила Firebase.",
       "developer.onlineTop": "Онлайн-топ",
       "developer.onlineTopHint": "URL в этом поле действует только в этом браузере. Для общей таблицы укажи его в ONLINE_LEADERBOARD_URL файла script.js.",
       "developer.onlineTopSave": "Сохранить",
@@ -2091,6 +2293,7 @@
       "leaderboard.onlineLoading": "Loading online top...",
       "leaderboard.onlineReady": "Online top is enabled. Scores are visible across devices.",
       "leaderboard.onlineError": "Online top is unavailable. Showing local scores.",
+      "leaderboard.onlineWriteError": "Online top loaded, but this score could not be sent. Check Firebase rules.",
       "developer.onlineTop": "Online top",
       "developer.onlineTopHint": "This field applies only in this browser. Set ONLINE_LEADERBOARD_URL in script.js to share scores with everyone.",
       "developer.onlineTopSave": "Save",
@@ -2112,6 +2315,7 @@
       "leaderboard.onlineLoading": "Cargando top online...",
       "leaderboard.onlineReady": "Top online activado. Los records se ven en varios dispositivos.",
       "leaderboard.onlineError": "El top online no esta disponible. Se muestra el top local.",
+      "leaderboard.onlineWriteError": "Se cargo el top, pero no se pudo enviar la puntuacion. Revisa las reglas de Firebase.",
       "developer.onlineTop": "Top online",
       "developer.onlineTopHint": "Este campo solo funciona en este navegador. Define ONLINE_LEADERBOARD_URL en script.js para compartir los resultados.",
       "developer.onlineTopSave": "Guardar",
@@ -2133,6 +2337,7 @@
       "leaderboard.onlineLoading": "Chargement du top en ligne...",
       "leaderboard.onlineReady": "Top en ligne active. Les scores sont visibles sur plusieurs appareils.",
       "leaderboard.onlineError": "Top en ligne indisponible. Top local affiche.",
+      "leaderboard.onlineWriteError": "Top charge, mais le score n'a pas pu etre envoye. Verifiez les regles Firebase.",
       "developer.onlineTop": "Top en ligne",
       "developer.onlineTopHint": "Ce champ ne s'applique qu'a ce navigateur. Definissez ONLINE_LEADERBOARD_URL dans script.js pour partager les scores.",
       "developer.onlineTopSave": "Enregistrer",
@@ -2154,6 +2359,7 @@
       "leaderboard.onlineLoading": "Carregando top online...",
       "leaderboard.onlineReady": "Top online ativado. Pontuacoes aparecem em varios dispositivos.",
       "leaderboard.onlineError": "Top online indisponivel. Mostrando top local.",
+      "leaderboard.onlineWriteError": "Top carregado, mas nao foi possivel enviar a pontuacao. Verifique as regras do Firebase.",
       "developer.onlineTop": "Top online",
       "developer.onlineTopHint": "Este campo vale apenas neste navegador. Defina ONLINE_LEADERBOARD_URL em script.js para compartilhar os resultados.",
       "developer.onlineTopSave": "Salvar",
@@ -2175,6 +2381,7 @@
       "leaderboard.onlineLoading": "Online-Topliste wird geladen...",
       "leaderboard.onlineReady": "Online-Topliste aktiv. Punkte sind auf mehreren Geraeten sichtbar.",
       "leaderboard.onlineError": "Online-Topliste nicht erreichbar. Lokale Topliste wird gezeigt.",
+      "leaderboard.onlineWriteError": "Topliste geladen, aber der Punktestand konnte nicht gesendet werden. Firebase-Regeln pruefen.",
       "developer.onlineTop": "Online-Topliste",
       "developer.onlineTopHint": "Dieses Feld gilt nur in diesem Browser. Setzen Sie ONLINE_LEADERBOARD_URL in script.js, um Punkte zu teilen.",
       "developer.onlineTopSave": "Speichern",
@@ -2196,6 +2403,7 @@
       "leaderboard.onlineLoading": "Caricamento top online...",
       "leaderboard.onlineReady": "Top online attiva. I punteggi sono visibili su piu dispositivi.",
       "leaderboard.onlineError": "Top online non disponibile. Viene mostrata la top locale.",
+      "leaderboard.onlineWriteError": "Top caricata, ma il punteggio non e stato inviato. Controlla le regole Firebase.",
       "developer.onlineTop": "Top online",
       "developer.onlineTopHint": "Questo campo vale solo in questo browser. Imposta ONLINE_LEADERBOARD_URL in script.js per condividere i punteggi.",
       "developer.onlineTopSave": "Salva",
@@ -2217,6 +2425,7 @@
       "leaderboard.onlineLoading": "Завантажуємо онлайн-топ...",
       "leaderboard.onlineReady": "Онлайн-топ увімкнено. Рекорди видно на різних пристроях.",
       "leaderboard.onlineError": "Онлайн-топ недоступний. Показано локальний топ.",
+      "leaderboard.onlineWriteError": "Онлайн-топ завантажено, але результат не надіслано. Перевір правила Firebase.",
       "developer.onlineTop": "Онлайн-топ",
       "developer.onlineTopHint": "Це поле діє лише в цьому браузері. Вкажи ONLINE_LEADERBOARD_URL у script.js, щоб ділитися результатами.",
       "developer.onlineTopSave": "Зберегти",
@@ -2361,7 +2570,6 @@
     achievementsButton: document.querySelector("#achievementsButton"),
     statsButton: document.querySelector("#statsButton"),
     leaderboardButton: document.querySelector("#leaderboardButton"),
-    adminPanelButton: document.querySelector("#adminPanelButton"),
     developerButton: document.querySelector("#developerButton"),
     settingsButton: document.querySelector("#settingsButton"),
     resumeButton: document.querySelector("#resumeButton"),
@@ -2393,24 +2601,6 @@
     leaderboardTabs: document.querySelector("#leaderboardTabs"),
     leaderboardSearchPanel: document.querySelector("#leaderboardSearchPanel"),
     leaderboardSearchInput: document.querySelector("#leaderboardSearchInput"),
-    playerNameInput: document.querySelector("#playerNameInput"),
-    playerNameContinueButton: document.querySelector("#playerNameContinueButton"),
-    playerNameError: document.querySelector("#playerNameError"),
-    adminCurrentLevel: document.querySelector("#adminCurrentLevel"),
-    adminLevelDescription: document.querySelector("#adminLevelDescription"),
-    adminCoinControls: document.querySelector("#adminCoinControls"),
-    adminCoinsAmount: document.querySelector("#adminCoinsAmount"),
-    adminAddCoinsButton: document.querySelector("#adminAddCoinsButton"),
-    adminScoreControls: document.querySelector("#adminScoreControls"),
-    adminScoreAmount: document.querySelector("#adminScoreAmount"),
-    adminSetScoreButton: document.querySelector("#adminSetScoreButton"),
-    adminBanControls: document.querySelector("#adminBanControls"),
-    adminBanTarget: document.querySelector("#adminBanTarget"),
-    adminBanDuration: document.querySelector("#adminBanDuration"),
-    adminBanReason: document.querySelector("#adminBanReason"),
-    adminBanError: document.querySelector("#adminBanError"),
-    adminBanButton: document.querySelector("#adminBanButton"),
-    adminUnbanButton: document.querySelector("#adminUnbanButton"),
     leaderboardList: document.querySelector("#leaderboardList"),
     leaderboardDetail: document.querySelector("#leaderboardDetail"),
     onlineLeaderboardStatus: document.querySelector("#onlineLeaderboardStatus"),
@@ -2449,14 +2639,20 @@
     dailyStreakValue: document.querySelector("#dailyStreakValue"),
     dailyBankedValue: document.querySelector("#dailyBankedValue"),
     claimDailyButton: document.querySelector("#claimDailyButton"),
-    claimJulyEventButton: document.querySelector("#claimJulyEventButton"),
-    julyEventStatus: document.querySelector("#julyEventStatus"),
-    julyEventTimer: document.querySelector("#julyEventTimer"),
-    julyEventGoalText: document.querySelector("#julyEventGoalText"),
-    julyEventProgressBar: document.querySelector("#julyEventProgressBar"),
-    julyEventProgressText: document.querySelector("#julyEventProgressText"),
-    julyEventReward: document.querySelector("#julyEventReward"),
-    julyEventGoals: document.querySelector("#julyEventGoals"),
+    winterCalendarStreakValue: document.querySelector("#winterCalendarStreakValue"),
+    winterCalendarRewardValue: document.querySelector("#winterCalendarRewardValue"),
+    winterCalendarRange: document.querySelector("#winterCalendarRange"),
+    winterCalendarGrid: document.querySelector("#winterCalendarGrid"),
+    winterCalendarMessage: document.querySelector("#winterCalendarMessage"),
+    winterCalendarClaimButton: document.querySelector("#winterCalendarClaimButton"),
+    claimEventButton: document.querySelector("#claimEventButton"),
+    eventStatus: document.querySelector("#eventStatus"),
+    eventTimer: document.querySelector("#eventTimer"),
+    eventGoalText: document.querySelector("#eventGoalText"),
+    eventProgressBar: document.querySelector("#eventProgressBar"),
+    eventProgressText: document.querySelector("#eventProgressText"),
+    eventReward: document.querySelector("#eventReward"),
+    eventGoals: document.querySelector("#eventGoals"),
     nextUpdateStatus: document.querySelector("#nextUpdateStatus"),
     nextUpdateTimer: document.querySelector("#nextUpdateTimer"),
     nextUpdateDate: document.querySelector("#nextUpdateDate"),
@@ -2464,8 +2660,6 @@
     menuDailyStreak: document.querySelector("#menuDailyStreak"),
     modals: {
       mainMenu: document.querySelector("#mainMenu"),
-      playerNameModal: document.querySelector("#playerNameModal"),
-      adminModal: document.querySelector("#adminModal"),
       pauseModal: document.querySelector("#pauseModal"),
       gameOverModal: document.querySelector("#gameOverModal"),
       settingsModal: document.querySelector("#settingsModal"),
@@ -2479,7 +2673,8 @@
       updatesModal: document.querySelector("#updatesModal"),
       statsModal: document.querySelector("#statsModal"),
       achievementsModal: document.querySelector("#achievementsModal"),
-      dailyModal: document.querySelector("#dailyModal")
+      dailyModal: document.querySelector("#dailyModal"),
+      winterCalendarModal: document.querySelector("#winterCalendarModal")
     }
   };
 
@@ -2517,10 +2712,12 @@
   let cellEls = [];
   let previewCells = [];
   let particles = [];
+  let renderedGoldenBlockIndex = -2;
+  let renderedGoldenBlockLanguage = "";
   let particleFrame = 0;
   let lastParticleTime = 0;
   let canvasContext = null;
-  let julyEventTicker = 0;
+  let eventTicker = 0;
   let updatesTicker = 0;
   let resizeFrame = 0;
   let clickerSaveTimer = 0;
@@ -2564,11 +2761,22 @@
           score: 0,
           claimedGoals: [],
           claimedAt: ""
+        },
+        [WINTER_EVENT_ID]: {
+          score: 0,
+          claimedGoals: [],
+          claimedAt: ""
         }
       },
       lastDailyClaim: "",
       dailyStreak: 0,
       dailyBonusBank: 0,
+      winterCalendar: {
+        lastVisitDate: "",
+        streak: 0,
+        visitedDates: [],
+        claimedDates: []
+      },
       settings: {
         sound: true,
         difficulty: "normal",
@@ -2585,6 +2793,10 @@
         events: { ...defaults.events, ...(parsed.events || {}) },
         clicker: { ...defaults.clicker, ...(parsed.clicker || {}) },
         devOverrides: { ...defaults.devOverrides, ...(parsed.devOverrides || {}) },
+        winterCalendar: {
+          ...defaults.winterCalendar,
+          ...(parsed.winterCalendar && typeof parsed.winterCalendar === "object" ? parsed.winterCalendar : {})
+        },
         settings: { ...defaults.settings, ...(parsed.settings || {}) }
       };
       loaded.developerUnlocked = Boolean(loaded.developerUnlocked);
@@ -2592,6 +2804,17 @@
         ? loaded.playerId.slice(0, 80)
         : createLeaderboardId("player");
       loaded.playerName = sanitizePlayerName(loaded.playerName);
+      loaded.winterCalendar.lastVisitDate = isWinterCalendarDateKey(loaded.winterCalendar.lastVisitDate)
+        ? loaded.winterCalendar.lastVisitDate
+        : "";
+      loaded.winterCalendar.streak = Number.isFinite(Number(loaded.winterCalendar.streak))
+        ? Math.max(0, Math.min(365, Math.floor(loaded.winterCalendar.streak)))
+        : 0;
+      ["visitedDates", "claimedDates"].forEach((key) => {
+        loaded.winterCalendar[key] = Array.isArray(loaded.winterCalendar[key])
+          ? [...new Set(loaded.winterCalendar[key].filter(isWinterCalendarDateKey))].slice(-40)
+          : [];
+      });
       loaded.adminLevel = normalizeAdminLevel(loaded.adminLevel);
       loaded.playerAdminData = loaded.playerAdminData && typeof loaded.playerAdminData === "object" && !Array.isArray(loaded.playerAdminData)
         ? loaded.playerAdminData
@@ -2621,6 +2844,10 @@
         ...defaults.events[JULY_EVENT_ID],
         ...(loaded.events[JULY_EVENT_ID] || {})
       };
+      loaded.events[WINTER_EVENT_ID] = {
+        ...defaults.events[WINTER_EVENT_ID],
+        ...(loaded.events[WINTER_EVENT_ID] || {})
+      };
       const materialIds = new Set(BLOCK_MATERIALS.map((material) => material.id));
       loaded.coins = Number.isFinite(Number(loaded.coins)) ? Math.max(0, Math.floor(Number(loaded.coins))) : 0;
       loaded.customBlocks = Array.isArray(loaded.customBlocks)
@@ -2641,6 +2868,7 @@
       delete loaded.clicker.leaderboard;
       loaded.leaderboard = Array.isArray(loaded.leaderboard)
         ? loaded.leaderboard
+          .filter((entry) => entry && entry.type !== "bot")
           .map((entry, index) => ({
             id: typeof entry.id === "string" && entry.id ? entry.id : createLeaderboardId(index),
             type: entry.type === "developer" ? "developer" : "player",
@@ -2659,7 +2887,6 @@
             banReason: sanitizeAdminReason(entry.banReason),
             reported: Boolean(entry.reported)
           }))
-          .filter((entry) => entry.score > 0)
           .sort((a, b) => b.score - a.score)
           .slice(0, 20)
         : [];
@@ -2679,6 +2906,18 @@
       }
       loaded.events[JULY_EVENT_ID].claimedAt = typeof loaded.events[JULY_EVENT_ID].claimedAt === "string"
         ? loaded.events[JULY_EVENT_ID].claimedAt
+        : "";
+      loaded.events[WINTER_EVENT_ID].score = Number.isFinite(Number(loaded.events[WINTER_EVENT_ID].score))
+        ? Math.max(0, Math.floor(loaded.events[WINTER_EVENT_ID].score))
+        : 0;
+      const validWinterGoals = new Set(WINTER_EVENT_GOALS.map((goal) => goal.score));
+      loaded.events[WINTER_EVENT_ID].claimedGoals = Array.isArray(loaded.events[WINTER_EVENT_ID].claimedGoals)
+        ? [...new Set(loaded.events[WINTER_EVENT_ID].claimedGoals
+          .map((goalScore) => Number(goalScore))
+          .filter((goalScore) => validWinterGoals.has(goalScore)))]
+        : [];
+      loaded.events[WINTER_EVENT_ID].claimedAt = typeof loaded.events[WINTER_EVENT_ID].claimedAt === "string"
+        ? loaded.events[WINTER_EVENT_ID].claimedAt
         : "";
       loaded.ownedMaterials = Array.isArray(loaded.ownedMaterials) ? loaded.ownedMaterials.filter((id) => materialIds.has(id)) : ["neon"];
       if (!loaded.customSkinData) {
@@ -2823,10 +3062,28 @@
   function localDateKey(offsetDays = 0) {
     const date = new Date();
     date.setDate(date.getDate() + offsetDays);
+    return localDateKeyFor(date);
+  }
+
+  function localDateKeyFor(date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
     return `${year}-${month}-${day}`;
+  }
+
+  function isWinterCalendarDateKey(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      return false;
+    }
+
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year
+      && date.getMonth() === month - 1
+      && date.getDate() === day
+      && date >= WINTER_CALENDAR_START
+      && date < WINTER_CALENDAR_END;
   }
 
   function createLeaderboardId(seed = "") {
@@ -3057,6 +3314,13 @@
   function init() {
     state.difficulty = save.settings.difficulty in DIFFICULTIES ? save.settings.difficulty : "normal";
     save.settings.language = Object.prototype.hasOwnProperty.call(I18N, save.settings.language) ? save.settings.language : "ru";
+    if (!save.playerName) {
+      save.playerName = `${t("leaderboard.player")} ${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+    if (save.playerName && !save.leaderboard.some((entry) => entry.playerId === save.playerId && entry.type === "player")) {
+      ensureLocalLeaderboardProfile();
+      saveGame();
+    }
     canvasContext = dom.particleCanvas ? dom.particleCanvas.getContext("2d") : null;
     updatePerformanceMode();
     setupLanguageSync();
@@ -3066,11 +3330,12 @@
     resizeParticleCanvas();
     bindEvents();
     updateAllStaticUi();
-    startJulyEventTicker();
+    startWinterEventTicker();
     startUpdatesTicker();
     renderPieces();
     syncBoard();
     openMainMenu();
+    showWinterCalendarOnEntry();
     showStatus(t("status.ready"));
     checkAchievements();
   }
@@ -3096,16 +3361,6 @@
   function bindEvents() {
     dom.openMenuButton.addEventListener("click", () => openMainMenu());
     dom.playButton.addEventListener("click", handlePlay);
-    if (dom.playerNameContinueButton) {
-      dom.playerNameContinueButton.addEventListener("click", submitPlayerName);
-    }
-    if (dom.playerNameInput) {
-      dom.playerNameInput.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          submitPlayerName();
-        }
-      });
-    }
     dom.pauseButton.addEventListener("click", togglePause);
     dom.restartButton.addEventListener("click", () => startNewGame());
     dom.resumeButton.addEventListener("click", resumeGame);
@@ -3116,7 +3371,7 @@
     dom.gameOverStatsButton.addEventListener("click", () => openStats("gameOverModal"));
     dom.settingsButton.addEventListener("click", () => openSettings("mainMenu"));
     if (dom.eventButton) {
-      dom.eventButton.addEventListener("click", () => openJulyEvent("mainMenu"));
+      dom.eventButton.addEventListener("click", () => openWinterEvent("mainMenu"));
     }
     if (dom.updatesButton) {
       dom.updatesButton.addEventListener("click", () => openUpdates("mainMenu"));
@@ -3129,24 +3384,6 @@
     }
     if (dom.leaderboardButton) {
       dom.leaderboardButton.addEventListener("click", () => openLeaderboard("mainMenu"));
-    }
-    if (dom.adminPanelButton) {
-      dom.adminPanelButton.addEventListener("click", () => openAdminPanel("mainMenu"));
-    }
-    if (dom.adminAddCoinsButton) {
-      dom.adminAddCoinsButton.addEventListener("click", applyAdminCoins);
-    }
-    if (dom.adminSetScoreButton) {
-      dom.adminSetScoreButton.addEventListener("click", applyAdminScore);
-    }
-    if (dom.adminBanButton) {
-      dom.adminBanButton.addEventListener("click", applyAdminBan);
-    }
-    if (dom.adminUnbanButton) {
-      dom.adminUnbanButton.addEventListener("click", applyAdminUnban);
-    }
-    if (dom.adminBanTarget) {
-      dom.adminBanTarget.addEventListener("change", updateAdminBanButtons);
     }
     if (dom.leaderboardTabs) {
       dom.leaderboardTabs.addEventListener("click", handleLeaderboardTabClick);
@@ -3174,11 +3411,14 @@
     dom.achievementsButton.addEventListener("click", () => openAchievements("mainMenu"));
     dom.dailyButton.addEventListener("click", () => openDaily("mainMenu"));
     dom.claimDailyButton.addEventListener("click", claimDailyReward);
-    if (dom.claimJulyEventButton) {
-      dom.claimJulyEventButton.addEventListener("click", () => claimJulyEventRewards());
+    if (dom.winterCalendarClaimButton) {
+      dom.winterCalendarClaimButton.addEventListener("click", claimWinterCalendarReward);
     }
-    if (dom.julyEventGoals) {
-      dom.julyEventGoals.addEventListener("click", handleJulyEventGoalClick);
+    if (dom.claimEventButton) {
+      dom.claimEventButton.addEventListener("click", () => claimWinterEventRewards());
+    }
+    if (dom.eventGoals) {
+      dom.eventGoals.addEventListener("click", handleWinterEventGoalClick);
     }
     dom.board.addEventListener("click", handleGoldenBlockClick);
     dom.board.addEventListener("keydown", handleGoldenBlockKeydown);
@@ -3307,7 +3547,8 @@
     const memory = Number(navigator.deviceMemory || 0);
     const lowMemory = memory > 0 && memory <= 4 && window.matchMedia && window.matchMedia("(max-width: 1200px)").matches;
     const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-    return prefersReducedMotion() || saveData || isCoarseCompactViewport() || lowMemory;
+    const mobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+    return prefersReducedMotion() || saveData || isCoarseCompactViewport() || lowMemory || mobileDevice;
   }
 
   function updatePerformanceMode() {
@@ -3342,9 +3583,6 @@
   }
 
   function startNewGame() {
-    if (!ensurePlayerName()) {
-      return;
-    }
     const currentProfile = effectivePlayerAdminProfile(save.playerId);
     if (isActiveBan(currentProfile)) {
       showToast(t("leaderboard.banned"), t("admin.bannedMessage", {
@@ -3383,45 +3621,36 @@
     checkGameOver();
   }
 
-  function ensurePlayerName() {
-    if (save.playerName) {
-      return true;
+  function ensureLocalLeaderboardProfile() {
+    if (!save.playerName) {
+      return null;
     }
 
-    if (dom.playerNameInput) {
-      dom.playerNameInput.value = "";
-    }
-    if (dom.playerNameError) {
-      dom.playerNameError.textContent = "";
-    }
-    openModal("playerNameModal", "mainMenu");
-    if (dom.playerNameInput) {
-      window.setTimeout(() => dom.playerNameInput.focus(), 80);
-    }
-    return false;
-  }
-
-  function submitPlayerName() {
-    const name = sanitizePlayerName(dom.playerNameInput ? dom.playerNameInput.value : "");
-    if (!name) {
-      if (dom.playerNameError) {
-        dom.playerNameError.textContent = t("playerName.error");
-      }
-      if (dom.playerNameInput) {
-        dom.playerNameInput.focus();
-      }
-      return false;
+    const existing = save.leaderboard.find((entry) => entry.playerId === save.playerId && entry.type === "player");
+    if (existing) {
+      return existing;
     }
 
-    save.playerName = name;
-    save.leaderboard.forEach((entry) => {
-      if (!entry.playerId || entry.playerId === save.playerId) {
-        entry.playerId = save.playerId;
-        entry.name = name;
-      }
-    });
-    saveGame();
-    startNewGame();
+    const profile = {
+      id: createLeaderboardId(),
+      playerId: save.playerId,
+      name: save.playerName,
+      adminLevel: normalizeAdminLevel(save.adminLevel),
+      type: "player",
+      score: 0,
+      date: localDateKey(),
+      lines: 0,
+      blocks: 0,
+      coins: save.coins,
+      difficulty: save.settings.difficulty,
+      banned: false,
+      banExpiresAt: "",
+      banReason: "",
+      admin: normalizeAdminLevel(save.adminLevel) > 0,
+      reported: false
+    };
+    save.leaderboard.push(profile);
+    return profile;
   }
 
   function togglePause() {
@@ -3485,101 +3714,9 @@
   }
 
   function openLeaderboard(backTarget) {
-    refreshOnlineLeaderboard();
+    refreshOnlineLeaderboard(true);
     updateLeaderboardUi();
     openModal("leaderboardModal", backTarget);
-  }
-
-  function effectiveAdminLevel() {
-    return save.developerUnlocked ? 3 : normalizeAdminLevel(save.adminLevel);
-  }
-
-  function updateAdminAccessUi() {
-    if (dom.adminPanelButton) {
-      dom.adminPanelButton.classList.toggle("hidden", effectiveAdminLevel() < 1);
-    }
-  }
-
-  function openAdminPanel(backTarget) {
-    if (effectiveAdminLevel() < 1) {
-      return;
-    }
-    updateAdminPanelUi();
-    openModal("adminModal", backTarget);
-  }
-
-  function updateAdminPanelUi() {
-    const level = effectiveAdminLevel();
-    const levelLabel = save.developerUnlocked
-      ? t("developer.eyebrow") + " · " + t("admin.levelLabel", { level: 3 })
-      : t("admin.levelLabel", { level });
-    const levelDescription = save.developerUnlocked
-      ? t("admin.level3Desc")
-      : t("admin.level" + level + "Desc");
-
-    if (dom.adminCurrentLevel) {
-      dom.adminCurrentLevel.textContent = levelLabel;
-    }
-    if (dom.adminLevelDescription) {
-      dom.adminLevelDescription.textContent = levelDescription;
-    }
-    if (dom.adminCoinControls) {
-      dom.adminCoinControls.classList.toggle("hidden", level < 1);
-    }
-    if (dom.adminScoreControls) {
-      dom.adminScoreControls.classList.toggle("hidden", level < 2);
-    }
-    if (dom.adminBanControls) {
-      dom.adminBanControls.classList.toggle("hidden", level < 3);
-    }
-    if (dom.adminBanError) {
-      dom.adminBanError.textContent = "";
-    }
-    populateAdminBanTargets();
-    updateAdminBanButtons();
-  }
-
-  function populateAdminBanTargets() {
-    if (!dom.adminBanTarget) {
-      return;
-    }
-    const previousId = dom.adminBanTarget.value;
-    const canTargetAdmins = Boolean(save.developerUnlocked);
-    const players = allLeaderboardPlayers()
-      .filter((entry) => entry.playerId !== save.playerId)
-      .filter((entry) => canTargetAdmins || entry.adminLevel === 0)
-      .sort((a, b) => leaderboardPlayerName(a).localeCompare(leaderboardPlayerName(b)));
-
-    dom.adminBanTarget.innerHTML = "";
-    const emptyOption = document.createElement("option");
-    emptyOption.value = "";
-    emptyOption.textContent = players.length ? t("admin.target") : t("admin.noTargets");
-    emptyOption.disabled = true;
-    emptyOption.selected = true;
-    dom.adminBanTarget.appendChild(emptyOption);
-    players.forEach((entry) => {
-      const option = document.createElement("option");
-      option.value = entry.playerId;
-      option.textContent = leaderboardPlayerName(entry) + " · " + formatNumber(entry.score);
-      dom.adminBanTarget.appendChild(option);
-    });
-    if (players.some((entry) => entry.playerId === previousId)) {
-      dom.adminBanTarget.value = previousId;
-    }
-  }
-
-  function updateAdminBanButtons() {
-    if (!dom.adminBanTarget) {
-      return;
-    }
-    const target = allLeaderboardPlayers().find((entry) => entry.playerId === dom.adminBanTarget.value);
-    const isBanned = Boolean(target && isActiveBan(target));
-    if (dom.adminBanButton) {
-      dom.adminBanButton.disabled = !target || isBanned || (!save.developerUnlocked && target.adminLevel > 0);
-    }
-    if (dom.adminUnbanButton) {
-      dom.adminUnbanButton.classList.toggle("hidden", !save.developerUnlocked || !isBanned);
-    }
   }
 
   function openClicker(backTarget) {
@@ -3613,8 +3750,8 @@
     openModal("developerModal", backTarget);
   }
 
-  function openJulyEvent(backTarget) {
-    updateJulyEventUi();
+  function openWinterEvent(backTarget) {
+    updateWinterEventUi();
     openModal("eventModal", backTarget);
   }
 
@@ -3976,7 +4113,7 @@
     state.pieces[pieceIndex].used = true;
     save.totalBlocksPlaced += 1;
     state.blocksThisGame += 1;
-    syncBoard();
+    syncBoard(placedIndices);
     animatePlacedCells(placedIndices);
     renderPieces();
     addScore(piece.cells.length * difficultyConfig().place, t("score.piece"), getBoardCenterPoint(placedIndices));
@@ -4010,8 +4147,6 @@
     save.totalLinesCleared += lines;
     save.bestCombo = Math.max(save.bestCombo, lines);
     state.linesThisGame += lines;
-    saveGame();
-
     clearInfo.indices.forEach((index) => cellEls[index].classList.add("clearing"));
     spawnClearParticles(clearInfo.indices);
     addScore(total, label, getBoardCenterPoint(clearInfo.indices));
@@ -4025,7 +4160,7 @@
         state.board[row][col] = null;
         cellEls[index].classList.remove("clearing");
       });
-      syncBoard();
+      syncBoard(clearInfo.indices);
       finishTurn();
       checkAchievements();
     }, CLEAR_DELAY);
@@ -4037,7 +4172,6 @@
     }
 
     state.busy = false;
-    saveGame();
     updateRuntimeUi();
     checkAchievements();
     checkGameOver();
@@ -4133,37 +4267,35 @@
     return { rows, cols, indices: [...indexSet] };
   }
 
-  function syncBoard() {
-    for (let row = 0; row < BOARD_SIZE; row += 1) {
-      for (let col = 0; col < BOARD_SIZE; col += 1) {
-        const index = indexFor(row, col);
-        const cell = cellEls[index];
-        const block = state.board[row][col];
-        cell.classList.toggle("filled", Boolean(block));
-        if (block) {
-          cell.style.setProperty("--cell-color", block.color);
-          cell.dataset.material = block.material || "neon";
-          if ((block.material || "neon") === "custom") {
-            cell.style.setProperty("--skin-image", customSkinCssValue());
-          } else {
-            cell.style.removeProperty("--skin-image");
-          }
+  function syncBoard(indices = null) {
+    const cellsToSync = Array.isArray(indices)
+      ? indices
+      : cellEls.map((_, index) => index);
+    cellsToSync.forEach((index) => {
+      const row = Math.floor(index / BOARD_SIZE);
+      const col = index % BOARD_SIZE;
+      const cell = cellEls[index];
+      const block = state.board[row][col];
+      cell.classList.toggle("filled", Boolean(block));
+      if (block) {
+        cell.style.setProperty("--cell-color", block.color);
+        cell.dataset.material = block.material || "neon";
+        if ((block.material || "neon") === "custom") {
+          cell.style.setProperty("--skin-image", customSkinCssValue());
         } else {
-          cell.style.removeProperty("--cell-color");
           cell.style.removeProperty("--skin-image");
-          delete cell.dataset.material;
         }
+      } else {
+        cell.style.removeProperty("--cell-color");
+        cell.style.removeProperty("--skin-image");
+        delete cell.dataset.material;
       }
-    }
+    });
     syncGoldenBlock();
   }
 
   function animatePlacedCells(indices) {
     if (state.performanceLite) {
-      indices.forEach((index) => cellEls[index].classList.add("placed"));
-      window.setTimeout(() => {
-        indices.forEach((index) => cellEls[index].classList.remove("placed"));
-      }, 130);
       return;
     }
 
@@ -4185,7 +4317,7 @@
     const previousHigh = save.highScore;
     state.score += points;
     awardCoinsForScoreMilestones(state.score);
-    addJulyEventScore(points);
+    addWinterEventScore(points);
     save.highScore = Math.max(save.highScore, state.score);
     saveGame();
 
@@ -4301,7 +4433,10 @@
     updateWalletUi();
     updateEventButton();
     if (isModalActive("eventModal")) {
-      updateJulyEventUi();
+      updateWinterEventUi();
+    }
+    if (isModalActive("winterCalendarModal")) {
+      updateWinterCalendarUi();
     }
     if (isModalActive("statsModal")) {
       updateStatsUi();
@@ -4335,7 +4470,6 @@
     updateDailyUi();
     updateShopUi();
     updateLeaderboardAccessUi();
-    updateAdminAccessUi();
     updateLeaderboardUi();
     updateClickerAccessUi();
     updateClickerUi();
@@ -4343,7 +4477,10 @@
     if (isModalActive("customBlockModal")) {
       renderCustomBlockBuilder();
     }
-    updateJulyEventUi();
+    updateWinterEventUi();
+    if (isModalActive("winterCalendarModal")) {
+      updateWinterCalendarUi();
+    }
     updateUpdatesUi();
   }
 
@@ -4355,7 +4492,6 @@
     dom.dailyButton.textContent = canClaim ? t("menu.dailyReady") : t("menu.dailyClaimed");
     updateEventButton();
     updateLeaderboardAccessUi();
-    updateAdminAccessUi();
     updateClickerAccessUi();
   }
 
@@ -4541,6 +4677,9 @@
     if (state.onlineLeaderboardStatus === "error") {
       return t("leaderboard.onlineError");
     }
+    if (state.onlineLeaderboardStatus === "write-error") {
+      return t("leaderboard.onlineWriteError");
+    }
     return t("leaderboard.onlineReady");
   }
 
@@ -4557,10 +4696,15 @@
       return null;
     }
 
-    const score = Number.isFinite(Number(entry.score)) ? Math.max(0, Math.floor(Number(entry.score))) : 0;
-    if (score <= 0) {
+    if (entry.type === "bot") {
       return null;
     }
+
+    const rawScore = Number(entry.score);
+    if (!Number.isFinite(rawScore) || rawScore < 0) {
+      return null;
+    }
+    const score = Math.floor(rawScore);
 
     const type = entry.type === "developer" ? "developer" : "player";
     const adminLevel = normalizeAdminLevel(entry.adminLevel === undefined ? (entry.admin ? 1 : 0) : entry.adminLevel);
@@ -4658,8 +4802,14 @@
       }
       const data = await response.json();
       state.onlineLeaderboardEntries = sanitizeOnlineLeaderboardData(data);
+      try {
+        await syncLocalLeaderboardEntry();
+        state.onlineLeaderboardStatus = "ready";
+      } catch (uploadError) {
+        state.onlineLeaderboardStatus = "write-error";
+        state.onlineLeaderboardError = String(uploadError && uploadError.message ? uploadError.message : uploadError);
+      }
       state.onlineLeaderboardLastSync = Date.now();
-      state.onlineLeaderboardStatus = "ready";
     } catch (error) {
       state.onlineLeaderboardStatus = "error";
       state.onlineLeaderboardError = String(error && error.message ? error.message : error);
@@ -4671,6 +4821,38 @@
         updateOnlineLeaderboardStatusUi();
       }
     }
+  }
+
+  async function syncLocalLeaderboardEntry() {
+    const localBest = collapseLeaderboardPlayers(mergeLeaderboardEntries(save.leaderboard))
+      .find((entry) => entry.playerId === save.playerId);
+    if (!localBest) {
+      return;
+    }
+
+    const remoteBest = collapseLeaderboardPlayers(state.onlineLeaderboardEntries)
+      .find((entry) => entry.playerId === save.playerId);
+    if (remoteBest && remoteBest.score >= localBest.score) {
+      return;
+    }
+
+    const payload = leaderboardUploadPayload(localBest);
+    if (!payload) {
+      return;
+    }
+
+    const response = await fetchWithTimeout(onlineLeaderboardEndpoint(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    state.onlineLeaderboardEntries = mergeLeaderboardEntries([
+      ...state.onlineLeaderboardEntries,
+      { ...payload, online: true }
+    ]);
   }
 
   function leaderboardUploadPayload(entry) {
@@ -4714,6 +4896,7 @@
     state.onlineLeaderboardStatus = "loading";
     updateOnlineLeaderboardStatusUi();
 
+    let writeCompleted = false;
     try {
       const response = await fetchWithTimeout(onlineLeaderboardEndpoint(), {
         method: "POST",
@@ -4725,10 +4908,11 @@
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
+      writeCompleted = true;
       state.onlineLeaderboardLastSync = 0;
       await refreshOnlineLeaderboard(true);
     } catch (error) {
-      state.onlineLeaderboardStatus = "error";
+      state.onlineLeaderboardStatus = writeCompleted ? "error" : "write-error";
       state.onlineLeaderboardError = String(error && error.message ? error.message : error);
       updateOnlineLeaderboardStatusUi();
     }
@@ -4757,12 +4941,12 @@
     dom.leaderboardList.innerHTML = "";
 
     const allEntries = leaderboardEntriesForCurrentTab();
-    const query = sanitizePlayerName(state.leaderboardSearchQuery).toLocaleLowerCase();
+    const query = normalizeLeaderboardSearch(state.leaderboardSearchQuery);
     const entries = isSearchTab
       ? (query
-        ? allEntries.filter((entry) => leaderboardPlayerName(entry).toLocaleLowerCase().includes(query)).slice(0, 50)
+        ? allEntries.filter((entry) => normalizeLeaderboardSearch(leaderboardPlayerName(entry)).includes(query))
         : [])
-      : allEntries.slice(0, 10);
+      : allEntries.filter((entry) => entry.score > 0).slice(0, 10);
 
     if (!entries.length) {
       const item = document.createElement("div");
@@ -4780,6 +4964,7 @@
     }
 
     const highlightedEntryId = highlightedLeaderboardEntryId(entries);
+    const rows = document.createDocumentFragment();
     entries.forEach((entry, index) => {
       const row = document.createElement("button");
       const classes = ["leaderboard-row"];
@@ -4808,8 +4993,9 @@
         <strong>${formatNumber(entry.score)}</strong>
         <small>${escapeHtml(meta)}</small>
       `;
-      dom.leaderboardList.appendChild(row);
+      rows.appendChild(row);
     });
+    dom.leaderboardList.appendChild(rows);
 
     renderLeaderboardDetail(leaderboardEntryById(state.selectedLeaderboardId));
   }
@@ -4827,7 +5013,7 @@
   function collapseLeaderboardPlayers(entries) {
     const bestByPlayer = new Map();
     entries
-      .filter((entry) => entry.type === "player" && !entry.banned)
+      .filter((entry) => (entry.type === "player" || entry.type === "developer") && !entry.banned)
       .forEach((entry) => {
         const playerKey = entry.playerId || entry.id;
         const existing = bestByPlayer.get(playerKey);
@@ -4840,7 +5026,9 @@
         }
       });
 
-    return [...bestByPlayer.values()].sort((a, b) => b.score - a.score);
+    return [...bestByPlayer.values()].sort((a, b) =>
+      b.score - a.score || leaderboardPlayerName(a).localeCompare(leaderboardPlayerName(b), languageMeta().locale)
+    );
   }
 
   function highlightedLeaderboardEntryId(entries) {
@@ -4874,6 +5062,13 @@
 
   function leaderboardPlayerName(entry) {
     return sanitizePlayerName(entry.name) || t("leaderboard.player");
+  }
+
+  function normalizeLeaderboardSearch(value) {
+    return sanitizePlayerName(value)
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase(languageMeta().locale);
   }
 
   function leaderboardEntryBadges(entry) {
@@ -5155,7 +5350,6 @@
 
     save.developerUnlocked = true;
     saveGame();
-    updateAdminAccessUi();
     showToast(t("toast.developerUnlocked"), t("developer.title"));
     playSound("reward");
     openDeveloperPanel("mainMenu");
@@ -5352,9 +5546,6 @@
 
     saveGame();
     updateAllStaticUi();
-    if (isModalActive("adminModal")) {
-      updateAdminPanelUi();
-    }
     return profile;
   }
 
@@ -5370,124 +5561,6 @@
       banReason: undefined
     });
     return true;
-  }
-
-  function applyAdminCoins() {
-    if (effectiveAdminLevel() < 1 || !dom.adminCoinsAmount) {
-      return;
-    }
-    const amount = Number(dom.adminCoinsAmount.value);
-    if (!Number.isFinite(amount) || !Number.isInteger(amount) || amount <= 0) {
-      showToast(t("admin.coinsInvalid"), t("admin.addCoins"));
-      playSound("error");
-      return;
-    }
-    save.coins = Math.min(Number.MAX_SAFE_INTEGER, save.coins + amount);
-    saveGame();
-    updateAllStaticUi();
-    if (isModalActive("adminModal")) {
-      updateAdminPanelUi();
-    }
-    showToast(t("admin.coinsToast"), "+" + formatNumber(amount));
-    playSound("reward");
-  }
-
-  function applyAdminScore() {
-    if (effectiveAdminLevel() < 2 || !dom.adminScoreAmount) {
-      return;
-    }
-    const score = Number(dom.adminScoreAmount.value);
-    if (!Number.isFinite(score) || !Number.isInteger(score) || score < 0 || score > ADMIN_MAX_SCORE) {
-      showToast(t("admin.scoreInvalid"), t("admin.setScore"));
-      playSound("error");
-      return;
-    }
-    state.score = score;
-    save.highScore = Math.max(save.highScore, score);
-    saveGame();
-    updateScoreDisplays(false);
-    if (score > 0) {
-      addLeaderboardEntry(score, "player", {
-        lines: state.linesThisGame,
-        blocks: state.blocksThisGame,
-        difficulty: state.difficulty,
-        coins: save.coins
-      });
-    }
-    updateAllStaticUi();
-    if (isModalActive("adminModal")) {
-      updateAdminPanelUi();
-    }
-    showToast(t("admin.scoreToast"), formatNumber(score));
-    playSound("reward");
-    checkAchievements();
-  }
-
-  function applyAdminBan() {
-    if (effectiveAdminLevel() < 3 || !dom.adminBanTarget || !dom.adminBanReason) {
-      return;
-    }
-    const target = allLeaderboardPlayers().find((entry) => entry.playerId === dom.adminBanTarget.value);
-    if (!target || target.playerId === save.playerId || (target.adminLevel > 0 && !save.developerUnlocked)) {
-      if (dom.adminBanError) {
-        dom.adminBanError.textContent = t("admin.targetProtected");
-      }
-      return;
-    }
-    if (isActiveBan(target)) {
-      updateAdminBanButtons();
-      return;
-    }
-
-    const reason = sanitizeAdminReason(dom.adminBanReason.value);
-    if (!reason) {
-      if (dom.adminBanError) {
-        dom.adminBanError.textContent = t("admin.reasonRequired");
-      }
-      dom.adminBanReason.focus();
-      playSound("error");
-      return;
-    }
-
-    const durationValue = dom.adminBanDuration ? dom.adminBanDuration.value : "permanent";
-    const durationMs = Number(durationValue);
-    const allowedDurations = new Set([3600000, 86400000, 604800000]);
-    if (durationValue !== "permanent" && !allowedDurations.has(durationMs)) {
-      return;
-    }
-    const banExpiresAt = durationValue === "permanent"
-      ? ""
-      : new Date(Date.now() + durationMs).toISOString();
-
-    setPlayerAdminProfile(target.playerId, {
-      adminLevel: target.adminLevel,
-      banned: true,
-      banExpiresAt,
-      banReason: reason
-    });
-    if (dom.adminBanReason) {
-      dom.adminBanReason.value = "";
-    }
-    showToast(t("admin.banToast", { name: leaderboardPlayerName(target) }), reason);
-    playSound("error");
-  }
-
-  function applyAdminUnban() {
-    if (!save.developerUnlocked || !dom.adminBanTarget) {
-      return;
-    }
-    const target = allLeaderboardPlayers().find((entry) => entry.playerId === dom.adminBanTarget.value);
-    if (!target || !isActiveBan(target)) {
-      return;
-    }
-    setPlayerAdminProfile(target.playerId, {
-      adminLevel: target.adminLevel,
-      banned: false,
-      banExpiresAt: "",
-      banReason: ""
-    });
-    showToast(t("admin.unbanToast"), leaderboardPlayerName(target));
-    playSound("reward");
   }
 
   function applyDeveloperMaterial() {
@@ -6114,21 +6187,25 @@
     }
   }
 
-  function julyEventSave() {
+  function winterEventSave() {
     if (!save.events) {
       save.events = {};
     }
-    if (!save.events[JULY_EVENT_ID]) {
-      save.events[JULY_EVENT_ID] = { score: 0, claimedGoals: [], claimedAt: "" };
+    if (!save.events[WINTER_EVENT_ID]) {
+      save.events[WINTER_EVENT_ID] = { score: 0, claimedGoals: [], claimedAt: "" };
     }
-    if (!Array.isArray(save.events[JULY_EVENT_ID].claimedGoals)) {
-      save.events[JULY_EVENT_ID].claimedGoals = [];
+    if (!Array.isArray(save.events[WINTER_EVENT_ID].claimedGoals)) {
+      save.events[WINTER_EVENT_ID].claimedGoals = [];
     }
-    return save.events[JULY_EVENT_ID];
+    return save.events[WINTER_EVENT_ID];
   }
 
   function isJulyEventActive(date = new Date()) {
     return date >= JULY_EVENT_START && date < JULY_EVENT_END;
+  }
+
+  function isWinterEventActive(date = new Date()) {
+    return date >= WINTER_EVENT_START && date < WINTER_EVENT_END;
   }
 
   function isGoldenBlockFeatureActive(date = new Date()) {
@@ -6158,13 +6235,23 @@
   }
 
   function syncGoldenBlock() {
-    cellEls.forEach((cell, index) => {
-      const row = Math.floor(index / BOARD_SIZE);
-      const col = index % BOARD_SIZE;
-      const isGolden = index === state.goldenBlockIndex
-        && (isGoldenBlockFeatureActive() || save.developerUnlocked)
-        && state.board[row][col] === null;
+    const language = currentLanguageCode();
+    const index = state.goldenBlockIndex;
+    const active = index >= 0
+      && (isGoldenBlockFeatureActive() || save.developerUnlocked)
+      && state.board[Math.floor(index / BOARD_SIZE)][index % BOARD_SIZE] === null;
+    const nextIndex = active ? index : -1;
+    if (nextIndex === renderedGoldenBlockIndex && language === renderedGoldenBlockLanguage) {
+      return;
+    }
 
+    const changedIndices = new Set([renderedGoldenBlockIndex, nextIndex]);
+    changedIndices.forEach((cellIndex) => {
+      if (cellIndex < 0 || cellIndex >= cellEls.length) {
+        return;
+      }
+      const cell = cellEls[cellIndex];
+      const isGolden = cellIndex === nextIndex;
       cell.classList.toggle("golden-bonus", isGolden);
       cell.tabIndex = isGolden ? 0 : -1;
       if (isGolden) {
@@ -6173,6 +6260,8 @@
         cell.removeAttribute("aria-label");
       }
     });
+    renderedGoldenBlockIndex = nextIndex;
+    renderedGoldenBlockLanguage = language;
   }
 
   function handleGoldenBlockClick(event) {
@@ -6222,14 +6311,6 @@
     playSound("reward");
   }
 
-  function isJulyEventUpcoming(date = new Date()) {
-    return date < JULY_EVENT_START;
-  }
-
-  function isJulyEventEnded(date = new Date()) {
-    return date >= JULY_EVENT_END;
-  }
-
   function formatEventDuration(ms) {
     const totalMinutes = Math.max(0, Math.floor(ms / 60000));
     const days = Math.floor(totalMinutes / 1440);
@@ -6246,31 +6327,36 @@
     return compact ? `${minutes} мин` : `${minutes}m`;
   }
 
-  function updateJulyEventTimerUi() {
-    if (!dom.julyEventStatus || !dom.julyEventTimer) {
+  function updateWinterEventTimerUi() {
+    if (!dom.eventStatus || !dom.eventTimer) {
       return;
     }
 
     const now = new Date();
-    if (isJulyEventUpcoming(now)) {
-      dom.julyEventStatus.textContent = t("event.statusSoon");
-      dom.julyEventTimer.textContent = t("event.timerStarts", { time: formatEventDuration(JULY_EVENT_START - now) });
-    } else if (isJulyEventEnded(now)) {
-      dom.julyEventStatus.textContent = t("event.statusEnded");
-      dom.julyEventTimer.textContent = t("event.timerEnded");
+    const active = isWinterEventActive(now);
+    document.body.classList.toggle("winter-event-active", active);
+    if (!active && now >= WINTER_CALENDAR_END && isModalActive("winterCalendarModal")) {
+      closeModalWithReturn("winterCalendarModal");
+    }
+    if (now < WINTER_EVENT_START) {
+      dom.eventStatus.textContent = t("event.statusSoon");
+      dom.eventTimer.textContent = t("event.timerStarts", { time: formatEventDuration(WINTER_EVENT_START - now) });
+    } else if (now >= WINTER_EVENT_END) {
+      dom.eventStatus.textContent = t("event.statusEnded");
+      dom.eventTimer.textContent = t("event.timerEnded");
     } else {
-      dom.julyEventStatus.textContent = t("event.statusActive");
-      dom.julyEventTimer.textContent = t("event.timerEnds", { time: formatEventDuration(JULY_EVENT_END - now) });
+      dom.eventStatus.textContent = t("event.statusActive");
+      dom.eventTimer.textContent = t("event.timerEnds", { time: formatEventDuration(WINTER_EVENT_END - now) });
     }
   }
 
-  function startJulyEventTicker() {
-    if (julyEventTicker) {
+  function startWinterEventTicker() {
+    if (eventTicker) {
       return;
     }
-    updateJulyEventTimerUi();
-    julyEventTicker = window.setInterval(() => {
-      updateJulyEventTimerUi();
+    updateWinterEventTimerUi();
+    eventTicker = window.setInterval(() => {
+      updateWinterEventTimerUi();
       updateEventButton();
     }, 1000);
   }
@@ -6282,9 +6368,9 @@
 
     const now = new Date();
     dom.nextUpdateDate.textContent = t("updates.dateValue");
-    if (now < NEXT_UPDATE_AT) {
+    if (now < UPDATE_RELEASE_AT) {
       dom.nextUpdateStatus.textContent = t("updates.statusSoon");
-      dom.nextUpdateTimer.textContent = t("updates.timerSoon", { time: formatEventDuration(NEXT_UPDATE_AT - now) });
+      dom.nextUpdateTimer.textContent = t("updates.timerSoon", { time: formatEventDuration(UPDATE_RELEASE_AT - now) });
     } else {
       dom.nextUpdateStatus.textContent = t("updates.statusReleased");
       dom.nextUpdateTimer.textContent = t("updates.timerReleased");
@@ -6302,9 +6388,9 @@
     }, 1000);
   }
 
-  function availableJulyEventGoals(goalScore = null) {
-    const eventSave = julyEventSave();
-    return JULY_EVENT_GOALS.filter((goal) => {
+  function availableWinterEventGoals(goalScore = null) {
+    const eventSave = winterEventSave();
+    return WINTER_EVENT_GOALS.filter((goal) => {
       const matchesGoal = goalScore === null || goal.score === goalScore;
       return matchesGoal && eventSave.score >= goal.score && !eventSave.claimedGoals.includes(goal.score);
     });
@@ -6314,18 +6400,18 @@
     if (!dom.eventButton) {
       return;
     }
-    dom.eventButton.textContent = isJulyEventActive() && availableJulyEventGoals().length > 0 ? t("menu.eventReady") : t("menu.event");
+    dom.eventButton.textContent = isWinterEventActive() && availableWinterEventGoals().length > 0 ? t("menu.eventReady") : t("menu.event");
   }
 
-  function addJulyEventScore(points) {
-    if (!points || !isJulyEventActive()) {
+  function addWinterEventScore(points) {
+    if (!points || !isWinterEventActive()) {
       return;
     }
 
-    const eventSave = julyEventSave();
+    const eventSave = winterEventSave();
     const previousScore = eventSave.score;
     eventSave.score += Math.max(0, Math.round(points));
-    const reachedGoals = JULY_EVENT_GOALS.filter((goal) => previousScore < goal.score && eventSave.score >= goal.score);
+    const reachedGoals = WINTER_EVENT_GOALS.filter((goal) => previousScore < goal.score && eventSave.score >= goal.score);
 
     if (reachedGoals.length > 0) {
       const latestGoal = reachedGoals[reachedGoals.length - 1];
@@ -6334,37 +6420,37 @@
     }
   }
 
-  function updateJulyEventUi() {
-    if (!dom.julyEventProgressBar || !dom.julyEventGoals || !dom.julyEventGoalText || !dom.julyEventProgressText || !dom.julyEventReward || !dom.claimJulyEventButton) {
+  function updateWinterEventUi() {
+    if (!dom.eventProgressBar || !dom.eventGoals || !dom.eventGoalText || !dom.eventProgressText || !dom.eventReward || !dom.claimEventButton) {
       updateEventButton();
       return;
     }
 
-    const eventSave = julyEventSave();
-    const displayScore = Math.min(eventSave.score, JULY_EVENT_MAX_GOAL);
-    const progress = JULY_EVENT_MAX_GOAL > 0 ? displayScore / JULY_EVENT_MAX_GOAL * 100 : 0;
-    const totalReward = JULY_EVENT_GOALS.reduce((sum, goal) => sum + goal.reward, 0);
-    const canClaimAny = availableJulyEventGoals().length > 0 && isJulyEventActive();
+    const eventSave = winterEventSave();
+    const displayScore = Math.min(eventSave.score, WINTER_EVENT_MAX_GOAL);
+    const progress = WINTER_EVENT_MAX_GOAL > 0 ? displayScore / WINTER_EVENT_MAX_GOAL * 100 : 0;
+    const totalReward = WINTER_EVENT_GOALS.reduce((sum, goal) => sum + goal.reward, 0);
+    const canClaimAny = availableWinterEventGoals().length > 0 && isWinterEventActive();
 
-    updateJulyEventTimerUi();
-    dom.julyEventGoalText.textContent = t("event.goalText");
-    dom.julyEventProgressBar.style.width = `${Math.min(100, progress)}%`;
-    dom.julyEventProgressText.textContent = `${formatNumber(displayScore)} / ${formatNumber(JULY_EVENT_MAX_GOAL)}`;
-    dom.julyEventReward.textContent = t("event.reward", { amount: formatNumber(totalReward) });
-    dom.claimJulyEventButton.disabled = !canClaimAny;
-    dom.claimJulyEventButton.textContent = canClaimAny ? t("event.claimAll") : t("event.noRewards");
-    renderJulyEventGoals();
+    updateWinterEventTimerUi();
+    dom.eventGoalText.textContent = t("event.goalText");
+    dom.eventProgressBar.style.width = `${Math.min(100, progress)}%`;
+    dom.eventProgressText.textContent = `${formatNumber(displayScore)} / ${formatNumber(WINTER_EVENT_MAX_GOAL)}`;
+    dom.eventReward.textContent = t("event.reward", { amount: formatNumber(totalReward) });
+    dom.claimEventButton.disabled = !canClaimAny;
+    dom.claimEventButton.textContent = canClaimAny ? t("event.claimAll") : t("event.noRewards");
+    renderWinterEventGoals();
     updateEventButton();
   }
 
-  function renderJulyEventGoals() {
-    const eventSave = julyEventSave();
-    dom.julyEventGoals.innerHTML = "";
+  function renderWinterEventGoals() {
+    const eventSave = winterEventSave();
+    dom.eventGoals.innerHTML = "";
 
-    JULY_EVENT_GOALS.forEach((goal) => {
+    WINTER_EVENT_GOALS.forEach((goal) => {
       const reached = eventSave.score >= goal.score;
       const claimed = eventSave.claimedGoals.includes(goal.score);
-      const claimable = reached && !claimed && isJulyEventActive();
+      const claimable = reached && !claimed && isWinterEventActive();
       const item = document.createElement("div");
       item.className = `event-goal${reached ? " reached" : ""}${claimed ? " claimed" : ""}`;
 
@@ -6372,9 +6458,9 @@
         ? t("event.claimed")
         : claimable
           ? t("event.claim")
-          : reached && isJulyEventEnded()
+          : reached && new Date() >= WINTER_EVENT_END
             ? t("event.statusEnded")
-            : isJulyEventUpcoming()
+            : new Date() < WINTER_EVENT_START
               ? t("event.statusSoon")
               : t("event.locked", { score: formatNumber(goal.score) });
 
@@ -6383,32 +6469,32 @@
           <strong>${formatNumber(goal.score)}</strong>
           <span>${t("event.reward", { amount: formatNumber(goal.reward) })}</span>
         </div>
-        <button type="button" data-event-goal="${goal.score}" ${claimable ? "" : "disabled"}>${buttonText}</button>
+        <button type="button" data-winter-goal="${goal.score}" ${claimable ? "" : "disabled"}>${buttonText}</button>
       `;
-      dom.julyEventGoals.appendChild(item);
+      dom.eventGoals.appendChild(item);
     });
   }
 
-  function handleJulyEventGoalClick(event) {
-    const button = event.target.closest("[data-event-goal]");
+  function handleWinterEventGoalClick(event) {
+    const button = event.target.closest("[data-winter-goal]");
     if (!button) {
       return;
     }
-    claimJulyEventRewards(Number(button.dataset.eventGoal));
+    claimWinterEventRewards(Number(button.dataset.winterGoal));
   }
 
-  function claimJulyEventRewards(goalScore = null) {
-    if (!isJulyEventActive()) {
+  function claimWinterEventRewards(goalScore = null) {
+    if (!isWinterEventActive()) {
       playSound("error");
-      updateJulyEventUi();
+      updateWinterEventUi();
       return;
     }
 
-    const eventSave = julyEventSave();
-    const goals = availableJulyEventGoals(goalScore);
+    const eventSave = winterEventSave();
+    const goals = availableWinterEventGoals(goalScore);
     if (goals.length === 0) {
       playSound("error");
-      updateJulyEventUi();
+      updateWinterEventUi();
       return;
     }
 
@@ -6423,6 +6509,164 @@
     showToast(t("toast.event"), t("event.rewardToast", { amount: formatNumber(reward) }));
     playSound("reward");
     updateAllStaticUi();
+  }
+
+  function winterCalendarSave() {
+    if (!save.winterCalendar || typeof save.winterCalendar !== "object") {
+      save.winterCalendar = { lastVisitDate: "", streak: 0, visitedDates: [], claimedDates: [] };
+    }
+    return save.winterCalendar;
+  }
+
+  function registerWinterCalendarVisit() {
+    if (!isWinterEventActive()) {
+      return false;
+    }
+
+    const calendar = winterCalendarSave();
+    const today = localDateKey();
+    if (calendar.lastVisitDate === today) {
+      return false;
+    }
+
+    calendar.streak = calendar.lastVisitDate === localDateKey(-1)
+      ? Math.min(365, calendar.streak + 1)
+      : 1;
+    calendar.lastVisitDate = today;
+    calendar.visitedDates = [...new Set([...calendar.visitedDates, today])].slice(-40);
+    saveGame();
+    return true;
+  }
+
+  function winterCalendarRewardAmount() {
+    const streak = Math.max(1, winterCalendarSave().streak);
+    return Math.min(WINTER_CALENDAR_REWARD_MAX, streak * WINTER_CALENDAR_REWARD_PER_DAY);
+  }
+
+  function showWinterCalendarOnEntry() {
+    if (!registerWinterCalendarVisit()) {
+      return;
+    }
+
+    updateWinterCalendarUi();
+    openModal("winterCalendarModal", "mainMenu");
+  }
+
+  function updateWinterCalendarUi() {
+    if (!dom.winterCalendarClaimButton || !dom.winterCalendarGrid) {
+      return;
+    }
+
+    const calendar = winterCalendarSave();
+    const today = localDateKey();
+    const amount = winterCalendarRewardAmount();
+    const claimed = calendar.claimedDates.includes(today);
+    const eligible = calendar.lastVisitDate === today && isWinterEventActive();
+
+    dom.winterCalendarStreakValue.textContent = formatNumber(calendar.streak);
+    dom.winterCalendarRewardValue.textContent = `+${formatNumber(amount)}`;
+    dom.winterCalendarClaimButton.disabled = claimed || !eligible;
+    dom.winterCalendarClaimButton.textContent = claimed
+      ? t("winterCalendar.claimed")
+      : t("winterCalendar.claim", { amount: formatNumber(amount) });
+    dom.winterCalendarMessage.textContent = claimed ? t("winterCalendar.claimed") : "";
+    if (dom.winterCalendarRange) {
+      const rangeEnd = new Date(WINTER_CALENDAR_END);
+      rangeEnd.setDate(rangeEnd.getDate() - 1);
+      const rangeFormatter = new Intl.DateTimeFormat(languageMeta().locale, { day: "numeric", month: "short" });
+      dom.winterCalendarRange.textContent = `${rangeFormatter.format(WINTER_CALENDAR_START)} — ${rangeFormatter.format(rangeEnd)}`;
+    }
+    renderWinterCalendar();
+  }
+
+  function renderWinterCalendar() {
+    const container = dom.winterCalendarGrid;
+    container.innerHTML = "";
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayKey = localDateKey();
+    const calendar = winterCalendarSave();
+    const locale = languageMeta().locale;
+    const weekdayFormatter = new Intl.DateTimeFormat(locale, { weekday: "short" });
+    const firstWeekday = new Date(WINTER_CALENDAR_START);
+    const weekdays = Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(firstWeekday);
+      date.setDate(firstWeekday.getDate() + index);
+      return weekdayFormatter.format(date);
+    });
+    const weekdayRow = document.createElement("div");
+    weekdayRow.className = "winter-calendar-weekdays";
+    weekdayRow.setAttribute("role", "row");
+    weekdays.forEach((weekday) => {
+      const label = document.createElement("span");
+      label.setAttribute("role", "columnheader");
+      label.textContent = weekday;
+      weekdayRow.appendChild(label);
+    });
+    container.appendChild(weekdayRow);
+
+    const days = document.createElement("div");
+    days.className = "winter-calendar-days";
+    const leadingDays = (firstWeekday.getDay() + 6) % 7;
+    for (let index = 0; index < leadingDays; index += 1) {
+      const empty = document.createElement("span");
+      empty.className = "winter-calendar-day-empty";
+      empty.setAttribute("aria-hidden", "true");
+      days.appendChild(empty);
+    }
+
+    for (let date = new Date(WINTER_CALENDAR_START); date < WINTER_CALENDAR_END; date.setDate(date.getDate() + 1)) {
+      const currentDate = new Date(date);
+      const key = localDateKeyFor(currentDate);
+      const future = currentDate > today;
+      const visited = calendar.visitedDates.includes(key);
+      const claimed = calendar.claimedDates.includes(key);
+      const dateLabel = currentDate.toLocaleDateString(locale, { day: "numeric", month: "long" });
+      const tile = document.createElement("div");
+      tile.className = [
+        "winter-calendar-day",
+        future ? "future" : "",
+        key === todayKey ? "today" : "",
+        visited ? "visited" : "",
+        claimed ? "claimed" : ""
+      ].filter(Boolean).join(" ");
+      tile.setAttribute("role", "gridcell");
+      tile.setAttribute("aria-label", claimed
+        ? t("winterCalendar.dayClaimed", { date: dateLabel })
+        : visited
+          ? t("winterCalendar.dayVisited", { date: dateLabel })
+          : dateLabel);
+
+      const number = document.createElement("span");
+      number.className = "winter-calendar-day-number";
+      number.textContent = String(currentDate.getDate());
+      const mark = document.createElement("span");
+      mark.className = "winter-calendar-day-mark";
+      mark.textContent = claimed ? "✓" : visited ? "✦" : future ? "❄" : "";
+      tile.append(number, mark);
+      days.appendChild(tile);
+    }
+
+    container.appendChild(days);
+  }
+
+  function claimWinterCalendarReward() {
+    const calendar = winterCalendarSave();
+    const today = localDateKey();
+    if (!isWinterEventActive() || calendar.lastVisitDate !== today || calendar.claimedDates.includes(today)) {
+      playSound("error");
+      updateWinterCalendarUi();
+      return;
+    }
+
+    const amount = winterCalendarRewardAmount();
+    calendar.claimedDates = [...new Set([...calendar.claimedDates, today])].slice(-40);
+    save.coins += amount;
+    saveGame();
+    updateAllStaticUi();
+    showToast(t("toast.coins"), `+${formatNumber(amount)} ${t("score.coins")}`);
+    closeModalWithReturn("winterCalendarModal");
+    playSound("reward");
   }
 
   function canClaimDaily() {
@@ -6532,14 +6776,17 @@
       return;
     }
 
-    const particleIndices = indices.slice(0, 18);
+    const first = cellEls[0].getBoundingClientRect();
+    const lastColumn = cellEls[BOARD_SIZE - 1].getBoundingClientRect();
+    const lastRow = cellEls[(BOARD_SIZE - 1) * BOARD_SIZE].getBoundingClientRect();
+    const stepX = (lastColumn.left - first.left) / (BOARD_SIZE - 1);
+    const stepY = (lastRow.top - first.top) / (BOARD_SIZE - 1);
+    const particleIndices = indices.slice(0, 12);
     particleIndices.forEach((index) => {
-      const cell = cellEls[index];
-      const rect = cell.getBoundingClientRect();
       const block = state.board[Math.floor(index / BOARD_SIZE)][index % BOARD_SIZE];
       const color = colorOverride || (block && block.color ? block.color : randomFrom(COLORS));
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
+      const x = first.left + first.width / 2 + (index % BOARD_SIZE) * stepX;
+      const y = first.top + first.height / 2 + Math.floor(index / BOARD_SIZE) * stepY;
 
       for (let i = 0; i < 2; i += 1) {
         const angle = Math.random() * Math.PI * 2;
@@ -6686,10 +6933,23 @@
       return null;
     }
 
-    const rects = indices.map((index) => cellEls[index].getBoundingClientRect());
-    const x = rects.reduce((sum, rect) => sum + rect.left + rect.width / 2, 0) / rects.length;
-    const y = rects.reduce((sum, rect) => sum + rect.top + rect.height / 2, 0) / rects.length;
-    return { x, y };
+    const first = cellEls[0].getBoundingClientRect();
+    const lastColumn = cellEls[BOARD_SIZE - 1].getBoundingClientRect();
+    const lastRow = cellEls[(BOARD_SIZE - 1) * BOARD_SIZE].getBoundingClientRect();
+    const stepX = (lastColumn.left - first.left) / (BOARD_SIZE - 1);
+    const stepY = (lastRow.top - first.top) / (BOARD_SIZE - 1);
+    let averageRow = 0;
+    let averageCol = 0;
+    indices.forEach((index) => {
+      averageRow += Math.floor(index / BOARD_SIZE);
+      averageCol += index % BOARD_SIZE;
+    });
+    averageRow /= indices.length;
+    averageCol /= indices.length;
+    return {
+      x: first.left + first.width / 2 + averageCol * stepX,
+      y: first.top + first.height / 2 + averageRow * stepY
+    };
   }
 
   function isInside(row, col) {

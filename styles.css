@@ -82,6 +82,74 @@ button:focus-visible {
   z-index: 50;
 }
 
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: none;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+}
+
+body.winter-event-active .snowfall {
+  display: block;
+}
+
+.snowfall span {
+  position: absolute;
+  top: -100vh;
+  left: 0;
+  width: 100%;
+  height: 200vh;
+  background-repeat: repeat;
+  transform: translate3d(0, -50%, 0);
+  animation: snowfall-drift 18s linear infinite;
+  will-change: transform;
+}
+
+.snowfall span:first-child {
+  opacity: 0.78;
+  background-image:
+    radial-gradient(circle at 28px 44px, rgba(255, 255, 255, 0.92) 0 1.4px, transparent 2.5px),
+    radial-gradient(circle at 64px 188px, rgba(220, 246, 255, 0.86) 0 1.8px, transparent 3px),
+    radial-gradient(circle at 112px 92px, rgba(255, 255, 255, 0.82) 0 1.2px, transparent 2.4px),
+    radial-gradient(circle at 158px 268px, rgba(220, 246, 255, 0.9) 0 1.6px, transparent 2.8px),
+    radial-gradient(circle at 198px 134px, rgba(255, 255, 255, 0.88) 0 1.5px, transparent 2.8px),
+    radial-gradient(circle at 232px 314px, rgba(220, 246, 255, 0.84) 0 1.7px, transparent 3px),
+    radial-gradient(circle at 86px 352px, rgba(255, 255, 255, 0.86) 0 1.3px, transparent 2.5px),
+    radial-gradient(circle at 176px 420px, rgba(220, 246, 255, 0.88) 0 1.6px, transparent 2.8px);
+  background-size: 260px 100vh;
+}
+
+.snowfall span:nth-child(2) {
+  opacity: 0.48;
+  background-image:
+    radial-gradient(circle at 34px 72px, rgba(255, 255, 255, 0.92) 0 2px, transparent 3.6px),
+    radial-gradient(circle at 88px 226px, rgba(220, 246, 255, 0.86) 0 2.2px, transparent 4px),
+    radial-gradient(circle at 146px 132px, rgba(255, 255, 255, 0.9) 0 1.9px, transparent 3.4px),
+    radial-gradient(circle at 174px 386px, rgba(220, 246, 255, 0.88) 0 2.1px, transparent 3.8px);
+  background-size: 190px 100vh;
+  animation-duration: 24s;
+}
+
+.snowfall span:nth-child(3) {
+  opacity: 0.32;
+  background-image:
+    radial-gradient(circle at 42px 82px, rgba(255, 255, 255, 0.96) 0 2.8px, transparent 4.8px),
+    radial-gradient(circle at 132px 238px, rgba(220, 246, 255, 0.9) 0 3px, transparent 5px),
+    radial-gradient(circle at 264px 142px, rgba(255, 255, 255, 0.9) 0 2.5px, transparent 4.5px),
+    radial-gradient(circle at 218px 438px, rgba(220, 246, 255, 0.92) 0 3.2px, transparent 5.2px);
+  background-size: 320px 100vh;
+  animation-duration: 34s;
+}
+
+@keyframes snowfall-drift {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .score-pop-layer {
   z-index: 60;
 }
@@ -471,6 +539,8 @@ button:disabled {
 }
 
 .piece-cell {
+  position: relative;
+  overflow: hidden;
   width: var(--piece-cell);
   height: var(--piece-cell);
   border-radius: 7px;
@@ -598,6 +668,213 @@ button:disabled {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.18),
     0 0 26px rgba(167, 139, 250, 0.32);
+}
+
+.cell.filled[data-material="winterSnow"],
+.piece[data-material="winterSnow"] .piece-cell.filled,
+.material-preview[data-material="winterSnow"] {
+  background:
+    radial-gradient(circle at 24% 28%, rgba(255, 255, 255, 0.96) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 68%, rgba(255, 255, 255, 0.84) 0 1.5px, transparent 2.5px),
+    linear-gradient(145deg, #f2fdff, #81d8ed 56%, #48a8d0);
+}
+
+.cell.filled[data-material="winterSnow"] {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.64), 0 0 24px rgba(129, 216, 237, 0.36);
+}
+
+.cell.filled[data-material="winterCandy"],
+.piece[data-material="winterCandy"] .piece-cell.filled,
+.material-preview[data-material="winterCandy"] {
+  background:
+    repeating-linear-gradient(135deg, #fff8ed 0 8px, #ef4444 8px 16px, #fff8ed 16px 24px, #1e9a70 24px 32px);
+}
+
+.cell.filled[data-material="winterCandy"] {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.52), 0 0 22px rgba(239, 68, 68, 0.3);
+}
+
+.cell.filled[data-material="winterAurora"],
+.piece[data-material="winterAurora"] .piece-cell.filled,
+.material-preview[data-material="winterAurora"] {
+  background:
+    radial-gradient(ellipse at 70% 24%, rgba(116, 255, 201, 0.94), transparent 42%),
+    radial-gradient(ellipse at 26% 74%, rgba(107, 183, 255, 0.96), transparent 46%),
+    linear-gradient(145deg, #0b2741, #165f62 54%, #533f78);
+}
+
+.cell.filled[data-material="winterAurora"] {
+  box-shadow: inset 0 0 0 1px rgba(194, 255, 233, 0.24), 0 0 25px rgba(61, 214, 160, 0.34);
+}
+
+body.winter-event-active .event-card {
+  border-color: rgba(129, 216, 237, 0.42);
+  background:
+    radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.2) 0 2px, transparent 3px),
+    linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(96, 165, 250, 0.15)),
+    rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 32px rgba(96, 165, 250, 0.14);
+}
+
+body.winter-event-active .event-mark {
+  color: #092337;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.86), transparent 24%),
+    linear-gradient(145deg, #e8fbff, #6dc8e8 60%, #43c998);
+}
+
+body.winter-event-active .event-progress-track span {
+  background: linear-gradient(90deg, #43c998, #6dc8e8, #fff3a6);
+  box-shadow: 0 0 18px rgba(109, 200, 232, 0.42);
+}
+
+body.winter-event-active {
+  background:
+    linear-gradient(145deg, rgba(19, 110, 76, 0.22), transparent 34%),
+    linear-gradient(315deg, rgba(143, 34, 55, 0.2), transparent 36%),
+    linear-gradient(180deg, #13243a 0%, #101a25 52%, #0b1518 100%);
+}
+
+body.winter-event-active .eyebrow {
+  color: #9ce9f4;
+}
+
+body.winter-event-active h1 {
+  background-image: linear-gradient(120deg, #ffffff, #a5ecff 34%, #e5fff0 59%, #f5d67f 78%, #ff8590);
+  text-shadow: 0 0 34px rgba(109, 200, 232, 0.24);
+}
+
+body.winter-event-active .score-card,
+body.winter-event-active .control-button,
+body.winter-event-active .menu-button,
+body.winter-event-active .close-button,
+body.winter-event-active .setting-row,
+body.winter-event-active .material-card,
+body.winter-event-active .modal-panel,
+body.winter-event-active .board-frame,
+body.winter-event-active .piece-dock {
+  border-color: rgba(154, 218, 222, 0.2);
+}
+
+body.winter-event-active .modal-panel {
+  background:
+    linear-gradient(145deg, rgba(116, 205, 180, 0.09), rgba(195, 229, 255, 0.035)),
+    var(--panel);
+  box-shadow: var(--shadow), 0 0 34px rgba(39, 147, 117, 0.12);
+}
+
+body.winter-event-active .menu-button {
+  background:
+    linear-gradient(110deg, rgba(23, 123, 84, 0.16), rgba(143, 34, 55, 0.12)),
+    rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+body.winter-event-active .menu-grid .menu-button:not(.hidden),
+body.winter-event-active .menu-grid .primary-button {
+  position: relative;
+  overflow: hidden;
+  padding-left: 42px;
+}
+
+body.winter-event-active .menu-grid .menu-button:not(.hidden)::before,
+body.winter-event-active .menu-grid .primary-button::before {
+  content: "🎄";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  font-size: 1.12rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+body.winter-event-active .menu-grid .primary-button::before {
+  content: "🎁";
+}
+
+body.winter-event-active .menu-grid .menu-button:nth-child(3n + 1)::before {
+  content: "🎄";
+}
+
+body.winter-event-active .menu-grid .menu-button:nth-child(3n + 2)::before {
+  content: "🎁";
+}
+
+body.winter-event-active .menu-grid .menu-button:nth-child(3n)::before {
+  content: "❄️";
+}
+
+body.winter-event-active .menu-grid .menu-button:nth-child(3n + 1) {
+  box-shadow: inset 3px 0 rgba(82, 210, 150, 0.72), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+body.winter-event-active .menu-grid .menu-button:nth-child(3n + 2) {
+  box-shadow: inset 3px 0 rgba(240, 100, 112, 0.7), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+body.winter-event-active .primary-button {
+  border-color: rgba(205, 249, 231, 0.56);
+  background: linear-gradient(130deg, #9ef0c7, #76d8bd 58%, #83d5ed);
+  box-shadow: 0 0 24px rgba(82, 210, 150, 0.22), 0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+body.winter-event-active .control-button.ghost {
+  background: linear-gradient(110deg, rgba(23, 123, 84, 0.15), rgba(96, 165, 250, 0.12));
+}
+
+body.winter-event-active button:not(.toggle-button):not(.clicker-circle):not(.hidden) {
+  position: relative;
+}
+
+body.winter-event-active button:not(.toggle-button):not(.clicker-circle):not(.hidden)::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 9px;
+  left: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 8% 4px, #ff6879 0 2px, transparent 2.9px),
+    radial-gradient(circle at 29% 4px, #ffe18a 0 2px, transparent 2.9px),
+    radial-gradient(circle at 50% 4px, #a6f3cc 0 2px, transparent 2.9px),
+    radial-gradient(circle at 71% 4px, #8ce4f5 0 2px, transparent 2.9px),
+    radial-gradient(circle at 92% 4px, #ff8991 0 2px, transparent 2.9px),
+    linear-gradient(180deg, transparent 0 3px, rgba(93, 176, 122, 0.8) 3px 4px, transparent 5px);
+  filter: drop-shadow(0 0 3px rgba(188, 245, 214, 0.42));
+  pointer-events: none;
+}
+
+body.winter-event-active .toggle-button {
+  border-color: rgba(166, 243, 204, 0.56);
+  box-shadow: inset 0 0 0 2px rgba(30, 111, 78, 0.3), 0 0 12px rgba(82, 210, 150, 0.16);
+}
+
+body.winter-event-active .toggle-button span {
+  background: linear-gradient(145deg, #fff0bd, #f5757c);
+}
+
+body.winter-event-active .clicker-circle {
+  border-color: rgba(255, 225, 138, 0.72);
+  box-shadow:
+    0 0 0 5px rgba(74, 183, 128, 0.18),
+    0 0 0 10px rgba(226, 75, 93, 0.12),
+    0 0 38px rgba(94, 231, 137, 0.2),
+    inset 0 0 0 10px rgba(255, 255, 255, 0.035);
+}
+
+body.winter-event-active .cell.filled::after,
+body.winter-event-active .piece-cell.filled::after {
+  content: "✦";
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(8px, 1.2vw, 12px);
+  line-height: 1;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.72);
+  pointer-events: none;
 }
 
 .piece-cell.empty {
@@ -1025,6 +1302,187 @@ h2 {
   opacity: 0.62;
 }
 
+.winter-calendar-panel {
+  position: relative;
+  width: min(620px, 100%);
+  text-align: left;
+  border-color: rgba(246, 209, 124, 0.38);
+  background:
+    linear-gradient(145deg, rgba(20, 111, 80, 0.26), rgba(127, 28, 49, 0.2) 54%, rgba(16, 49, 74, 0.22)),
+    var(--panel);
+  box-shadow: var(--shadow), 0 0 36px rgba(32, 180, 132, 0.16), 0 0 54px rgba(213, 62, 75, 0.1);
+}
+
+.winter-calendar-panel::before {
+  display: block;
+  margin: -8px 0 14px;
+  color: #f3d47e;
+  content: "🎄  ✨  🎁  ❄  ✨  🎄";
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(241, 208, 119, 0.45);
+}
+
+.winter-calendar-intro {
+  margin: -6px 0 14px;
+  color: var(--muted);
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.winter-calendar-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.winter-calendar-stat {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(154, 218, 222, 0.2);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(23, 123, 84, 0.2), rgba(143, 34, 55, 0.12));
+}
+
+.winter-calendar-stat span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.winter-calendar-stat strong {
+  color: #b8f2d0;
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.winter-calendar-grid {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid rgba(166, 226, 235, 0.22);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(17, 99, 73, 0.2), rgba(9, 20, 34, 0.5) 52%, rgba(132, 32, 48, 0.15)),
+    rgba(3, 12, 18, 0.28);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.winter-calendar-weekdays,
+.winter-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.winter-calendar-weekdays {
+  margin-bottom: 7px;
+}
+
+.winter-calendar-weekdays span {
+  overflow: hidden;
+  color: #bdd9d9;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+.winter-calendar-day,
+.winter-calendar-day-empty {
+  aspect-ratio: 1;
+  min-width: 0;
+}
+
+.winter-calendar-day {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  border: 1px solid rgba(207, 230, 236, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text);
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.winter-calendar-day-number {
+  font-size: 0.82rem;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.winter-calendar-day-mark {
+  min-height: 11px;
+  color: #9ee6c3;
+  font-size: 0.68rem;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.winter-calendar-day.outside-event {
+  opacity: 0.3;
+}
+
+.winter-calendar-day.future {
+  color: #d6e7ed;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.winter-calendar-day.future .winter-calendar-day-mark {
+  color: #a8dced;
+}
+
+.winter-calendar-day.visited {
+  border-color: rgba(82, 210, 150, 0.36);
+  background: rgba(23, 123, 84, 0.16);
+}
+
+.winter-calendar-day.claimed {
+  border-color: rgba(255, 225, 138, 0.72);
+  background: linear-gradient(145deg, rgba(255, 225, 138, 0.24), rgba(23, 123, 84, 0.2));
+  color: #fff2bd;
+}
+
+.winter-calendar-day.today {
+  outline: 2px solid #ffd66f;
+  outline-offset: 1px;
+  box-shadow: 0 0 14px rgba(255, 214, 111, 0.2);
+}
+
+.winter-calendar-day.today .winter-calendar-day-number {
+  color: #ffe5a0;
+}
+
+.winter-calendar-message {
+  min-height: 1.3em;
+  margin: 12px 0 0;
+  color: #a6f3cc;
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .winter-calendar-panel {
+    padding: 16px;
+  }
+
+  .winter-calendar-grid {
+    padding: 9px;
+  }
+
+  .winter-calendar-weekdays,
+  .winter-calendar-days {
+    gap: 3px;
+  }
+
+  .winter-calendar-day-number {
+    font-size: 0.76rem;
+  }
+}
+
 .update-card {
   display: grid;
   grid-template-columns: 74px 1fr;
@@ -1388,26 +1846,6 @@ h2 {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.045);
-}
-
-.admin-level-banner {
-  display: grid;
-  gap: 6px;
-  padding: 14px;
-  border: 1px solid rgba(255, 209, 102, 0.28);
-  border-radius: var(--radius);
-  background: rgba(255, 209, 102, 0.07);
-}
-
-.admin-level-banner strong {
-  color: var(--gold);
-  font-size: 1.05rem;
-}
-
-.admin-level-banner span,
-.admin-sync-note {
-  color: var(--muted);
-  line-height: 1.4;
 }
 
 .leaderboard-admin-role {
@@ -1824,6 +2262,20 @@ body.performance-lite .dock-glow {
   display: none;
 }
 
+body.performance-lite .snowfall span:nth-child(3) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall span {
+    top: 0;
+    height: 100%;
+    transform: none;
+    animation: none;
+    will-change: auto;
+  }
+}
+
 body.performance-lite .score-card,
 body.performance-lite .control-button,
 body.performance-lite .menu-button,
@@ -1848,6 +2300,18 @@ body.performance-lite .control-button,
 body.performance-lite .menu-button,
 body.performance-lite .primary-button {
   transition-duration: 80ms;
+}
+
+body.performance-lite .cell,
+body.performance-lite .cell::before,
+body.performance-lite .piece-cell,
+body.performance-lite .piece {
+  transition: none;
+}
+
+body.performance-lite .cell.placed,
+body.performance-lite .cell.clearing {
+  animation: none;
 }
 
 body.performance-lite .cell.filled,

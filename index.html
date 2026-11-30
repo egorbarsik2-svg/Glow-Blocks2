@@ -6,10 +6,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Glow Blocks - офлайн игра</title>
-  <link rel="stylesheet" href="styles.css?v=20261120-3">
+  <link rel="stylesheet" href="styles.css?v=20261130-8">
 </head>
 <body>
   <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+  <div class="snowfall" aria-hidden="true"><span></span><span></span><span></span></div>
   <input id="customSkinInput" class="hidden" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" aria-hidden="true">
 
   <div class="app-shell">
@@ -58,23 +59,6 @@
   <div id="scorePopLayer" class="score-pop-layer" aria-hidden="true"></div>
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <section class="modal" id="playerNameModal" aria-modal="true" role="dialog">
-    <div class="modal-panel small-panel">
-      <p class="eyebrow" data-i18n="playerName.eyebrow">Профиль игрока</p>
-      <h2 data-i18n="playerName.title">Как тебя зовут?</h2>
-      <p class="builder-hint" data-i18n="leaderboard.namePrompt">Имя будет видно в таблице рекордов.</p>
-      <label class="leaderboard-search">
-        <span data-i18n="playerName.label">Имя игрока</span>
-        <input class="select-control" id="playerNameInput" type="text" maxlength="24" autocomplete="nickname">
-      </label>
-      <p class="builder-hint admin-error" id="playerNameError" aria-live="polite"></p>
-      <div class="modal-actions">
-        <button class="primary-button" id="playerNameContinueButton" type="button" data-i18n="playerName.continue">Продолжить</button>
-        <button class="menu-button" data-close-modal="playerNameModal" type="button" data-i18n="playerName.cancel">Назад</button>
-      </div>
-    </div>
-  </section>
-
   <section class="modal active" id="mainMenu" aria-modal="true" role="dialog">
     <div class="modal-panel menu-panel">
       <p class="eyebrow" data-i18n="menu.eyebrow">Офлайн головоломка</p>
@@ -87,13 +71,12 @@
         <button class="primary-button" id="playButton" type="button">Играть</button>
         <button class="menu-button hidden" id="clickerButton" type="button" data-i18n="menu.clicker">Клик-режим</button>
         <button class="menu-button" id="dailyButton" type="button">Ежедневная награда</button>
-        <button class="menu-button" id="eventButton" type="button" data-i18n="menu.event">Событие июля</button>
+        <button class="menu-button" id="eventButton" type="button" data-i18n="menu.event">Зимнее событие</button>
         <button class="menu-button" id="updatesButton" type="button" data-i18n="menu.updates">Обновления</button>
         <button class="menu-button" id="shopButton" type="button" data-i18n="menu.shop">Магазин</button>
         <button class="menu-button" id="achievementsButton" type="button" data-i18n="menu.achievements">Достижения</button>
         <button class="menu-button" id="statsButton" type="button" data-i18n="menu.stats">Статистика</button>
         <button class="menu-button hidden" id="leaderboardButton" type="button" data-i18n="menu.leaderboard">Топы</button>
-        <button class="menu-button hidden" id="adminPanelButton" type="button" data-i18n="admin.panel">Админ-панель</button>
         <button class="menu-button" id="developerButton" type="button" data-i18n="menu.developer">Разработчик</button>
         <button class="menu-button" id="settingsButton" type="button" data-i18n="menu.settings">Настройки</button>
       </div>
@@ -209,34 +192,34 @@
     <div class="modal-panel event-panel">
       <div class="modal-heading">
         <div>
-          <p class="eyebrow" data-i18n="event.eyebrow">Событие июля</p>
-          <h2 data-i18n="event.title">Июльский рывок</h2>
+          <p class="eyebrow" data-i18n="event.eyebrow">Зимнее событие</p>
+          <h2 data-i18n="event.title">Новогодний квест</h2>
         </div>
         <button class="close-button" data-close-modal="eventModal" type="button" aria-label="Закрыть событие" data-i18n-aria="event.close">×</button>
       </div>
       <div class="event-card">
-        <div class="event-mark">JUL</div>
+        <div class="event-mark">NY</div>
         <div>
-          <strong id="julyEventStatus">Скоро начнется</strong>
-          <span id="julyEventTimer">--</span>
+          <strong id="eventStatus">Скоро начнется</strong>
+          <span id="eventTimer">--</span>
         </div>
       </div>
       <div class="event-progress">
         <div class="event-progress-copy">
           <strong data-i18n="event.progressTitle">Общий прогресс</strong>
-          <span id="julyEventGoalText">Набирайте очки с 1 июля до 1 августа</span>
+          <span id="eventGoalText">Набирай очки и забирай новогодние награды.</span>
         </div>
         <div class="event-progress-track">
-          <span id="julyEventProgressBar"></span>
+          <span id="eventProgressBar"></span>
         </div>
         <div class="event-progress-meta">
-          <span id="julyEventProgressText">0 / 10 000</span>
-          <strong id="julyEventReward">+1 850</strong>
+          <span id="eventProgressText">0 / 25 000</span>
+          <strong id="eventReward">+2 650</strong>
         </div>
       </div>
-      <div class="event-goals" id="julyEventGoals"></div>
+      <div class="event-goals" id="eventGoals"></div>
       <div class="modal-actions">
-        <button class="primary-button" id="claimJulyEventButton" type="button">Забрать доступные награды</button>
+        <button class="primary-button" id="claimEventButton" type="button">Забрать доступные награды</button>
         <button class="menu-button" data-close-modal="eventModal" type="button" data-i18n="common.close">Закрыть</button>
       </div>
     </div>
@@ -247,25 +230,25 @@
       <div class="modal-heading">
         <div>
           <p class="eyebrow" data-i18n="updates.eyebrow">Обновления</p>
-          <h2 data-i18n="updates.title">Следующее обновление</h2>
+          <h2 data-i18n="updates.title">Последнее обновление</h2>
         </div>
         <button class="close-button" data-close-modal="updatesModal" type="button" aria-label="Закрыть обновления" data-i18n-aria="updates.close">×</button>
       </div>
       <div class="update-card">
         <div class="update-mark">1.07</div>
         <div>
-          <strong id="nextUpdateStatus">Следующее обновление скоро</strong>
-          <span id="nextUpdateTimer">--</span>
+          <strong id="nextUpdateStatus">Обновление уже вышло</strong>
+          <span id="nextUpdateTimer">Вышло 30 ноября 2026</span>
         </div>
       </div>
       <div class="update-list">
         <div>
           <strong data-i18n="updates.dateLabel">Дата</strong>
-          <span id="nextUpdateDate">5 июля 2026</span>
+          <span id="nextUpdateDate">30 ноября 2026</span>
         </div>
         <div>
-          <strong data-i18n="updates.noteLabel">Что будет</strong>
-          <span data-i18n="updates.note">Добавление новых функций: топы игроков с лучшими счетами.</span>
+          <strong data-i18n="updates.noteLabel">Что добавлено</strong>
+          <span data-i18n="updates.note">Зимнее событие, снег и новогоднее оформление; три праздничных скина; календарь ежедневных наград до 1 января.</span>
         </div>
       </div>
       <div class="modal-actions">
@@ -300,69 +283,6 @@
           <span data-i18n="stats.linesCleared">Всего очищено линий</span>
           <strong id="statLinesCleared">0</strong>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="modal" id="adminModal" aria-modal="true" role="dialog">
-    <div class="modal-panel wide-panel">
-      <div class="modal-heading">
-        <div>
-          <p class="eyebrow" data-i18n="admin.eyebrow">Админ-панель</p>
-          <h2 data-i18n="admin.title">Инструменты администратора</h2>
-        </div>
-        <button class="close-button" data-close-modal="adminModal" type="button" aria-label="Закрыть админ-панель" data-i18n-aria="admin.close">×</button>
-      </div>
-      <div class="admin-level-banner">
-        <strong id="adminCurrentLevel">Уровень 1</strong>
-        <span id="adminLevelDescription"></span>
-      </div>
-      <p class="admin-sync-note" data-i18n="admin.localOnly">Уровни и баны пока сохраняются только в этом браузере.</p>
-      <div id="adminCoinControls" class="developer-grid hidden">
-        <label class="dev-control">
-          <span data-i18n="admin.coinsAmount">Сколько монет добавить себе</span>
-          <input class="select-control" id="adminCoinsAmount" type="number" min="1" step="1" value="1000">
-          <button class="menu-button" id="adminAddCoinsButton" type="button" data-i18n="admin.addCoins">Добавить монеты</button>
-        </label>
-      </div>
-      <div id="adminScoreControls" class="developer-grid hidden">
-        <label class="dev-control">
-          <span data-i18n="admin.scoreAmount">Установить себе очки</span>
-          <input class="select-control" id="adminScoreAmount" type="number" min="0" max="100000000" step="1" value="0">
-          <small data-i18n="admin.scoreLimit">Максимум: 100 000 000</small>
-          <button class="menu-button" id="adminSetScoreButton" type="button" data-i18n="admin.setScore">Установить очки</button>
-        </label>
-      </div>
-      <div id="adminBanControls" class="settings-stack hidden">
-        <label class="setting-row">
-          <div>
-            <strong data-i18n="admin.target">Игрок</strong>
-            <span data-i18n="admin.targetHint">Можно выбрать только обычного игрока.</span>
-          </div>
-          <select class="select-control" id="adminBanTarget"></select>
-        </label>
-        <label class="setting-row">
-          <div>
-            <strong data-i18n="admin.duration">Срок бана</strong>
-            <span data-i18n="admin.durationHint">Выбери срок и укажи причину.</span>
-          </div>
-          <select class="select-control" id="adminBanDuration">
-            <option value="3600000" data-i18n="admin.oneHour">1 час</option>
-            <option value="86400000" data-i18n="admin.oneDay">1 день</option>
-            <option value="604800000" data-i18n="admin.sevenDays">7 дней</option>
-            <option value="permanent" data-i18n="admin.permanent">Навсегда</option>
-          </select>
-        </label>
-        <label class="leaderboard-search">
-          <span data-i18n="admin.reason">Причина</span>
-          <input class="select-control" id="adminBanReason" type="text" maxlength="240" autocomplete="off">
-        </label>
-        <p class="builder-hint admin-error" id="adminBanError" aria-live="polite"></p>
-        <button class="menu-button" id="adminBanButton" type="button" data-i18n="admin.ban">Забанить игрока</button>
-        <button class="menu-button hidden" id="adminUnbanButton" type="button" data-i18n="admin.unban">Снять бан</button>
-      </div>
-      <div class="modal-actions">
-        <button class="menu-button" data-close-modal="adminModal" type="button" data-i18n="common.close">Закрыть</button>
       </div>
     </div>
   </section>
@@ -558,6 +478,35 @@
     </div>
   </section>
 
-  <script src="script.js?v=20261120-3"></script>
+  <section class="modal" id="winterCalendarModal" aria-modal="true" role="dialog">
+    <div class="modal-panel winter-calendar-panel">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow" data-i18n="winterCalendar.eyebrow">Новогодний календарь</p>
+          <h2 data-i18n="winterCalendar.title">Календарь наград</h2>
+        </div>
+        <button class="close-button" data-close-modal="winterCalendarModal" type="button" aria-label="Закрыть без награды" data-i18n-aria="winterCalendar.close">×</button>
+      </div>
+      <p class="winter-calendar-intro" data-i18n="winterCalendar.subtitle">Заходи каждый день подряд — награда будет расти.</p>
+      <div class="winter-calendar-summary">
+        <div class="winter-calendar-stat">
+          <span data-i18n="winterCalendar.streak">Дней подряд</span>
+          <strong id="winterCalendarStreakValue">1</strong>
+        </div>
+        <div class="winter-calendar-stat">
+          <span data-i18n="winterCalendar.todayReward">Награда сегодня</span>
+          <strong id="winterCalendarRewardValue">+10</strong>
+        </div>
+      </div>
+      <p class="winter-calendar-range" id="winterCalendarRange">30 ноя — 31 дек</p>
+      <div class="winter-calendar-grid" id="winterCalendarGrid" role="grid"></div>
+      <p class="winter-calendar-message" id="winterCalendarMessage" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button class="primary-button" id="winterCalendarClaimButton" type="button">Забрать 10 монет</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js?v=20261130-8"></script>
 </body>
 </html>
